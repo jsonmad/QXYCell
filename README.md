@@ -19,7 +19,7 @@ QXYCell builds a spatial single-cell dataset in AnnData (`.h5ad`) from a multipl
 
 ## Installation
 
-[Install QXYCell locally](docs/04_running_workflow.md#install-locally) or [start Marimo in the shared Sydney Cytometry OVD environment](docs/04_running_workflow.md#start-marimo-on-the-ovd).
+Use your usual Python editor, notebook or terminal with the `qxycell` environment. [Install QXYCell locally](docs/04_running_workflow.md#install-locally) or [use the shared environment on the Sydney Cytometry OVD](docs/04_running_workflow.md#use-qxycell-on-the-ovd).
 
 ## Workflow
 
