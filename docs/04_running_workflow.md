@@ -15,19 +15,26 @@ python -c "import qxycell; print('QXYCell import OK')"
 qxycell --help
 ```
 
-To update your own installation later, run `git pull` and `conda env update -f environment.yml --prune` from the repository folder. To start a notebook, switch to your analysis folder and run `marimo edit`.
+Run the workflow in your usual Python editor, notebook or terminal. In an editor, select the `qxycell` interpreter. In a notebook, select a kernel that uses that environment. To run a script from the activated terminal, use `python your_script.py`.
 
-## Start Marimo on the OVD
+To update your local installation later, run `git pull` and `conda env update -f environment.yml --prune` from the repository folder.
 
-In a PowerShell tab in Windows Terminal, activate the shared environment and switch to your own analysis folder. Replace the example path with yours.
+## Use QXYCell on the OVD
+
+Open your analysis folder in the Python tool you normally use. For example, in VS Code select `C:\CondaCommon\envs\qxycell\python.exe` as the interpreter. In Jupyter, select a kernel that uses the same environment. To check which Python your session is running, use the following.
+
+```python
+import sys
+print(sys.executable)
+```
+
+If you work in a terminal, open PowerShell and change to your analysis folder. Replace the example path with yours.
 
 ```powershell
 conda activate qxycell
 cd "Z:\path\to\analysis"
-marimo edit
+python
 ```
-
-Save the notebook as a Python file. To reopen it later, use `marimo edit qxycell_workflow.py` with your filename. If the launch command is unavailable, use `python -m marimo edit`. To check the active interpreter, run `import sys` and `print(sys.executable)` in the notebook. The shared installation normally uses `C:\CondaCommon\envs\qxycell\python.exe`. Stop Marimo with **Ctrl+C** in PowerShell.
 
 ## Core staged workflow
 
@@ -84,3 +91,17 @@ Use the [rerun table](09_anndata_and_outputs.md#what-to-rerun-after-changes) for
 ## Optional single-call workflow
 
 For a run with inputs already reviewed, see [`qxy.workflow` and its defaults](11_function_reference.md#single-call-workflow).
+
+<a name="start-marimo-on-the-ovd"></a>
+
+## Optional Marimo notebook on the OVD
+
+If you prefer Marimo, run these commands in PowerShell to open a notebook in your analysis folder.
+
+```powershell
+conda activate qxycell
+cd "Z:\path\to\analysis"
+marimo edit qxycell_workflow.py
+```
+
+Run each workflow block in a notebook cell. Save the notebook and use the same command to reopen it later. Stop Marimo with **Ctrl+C** in PowerShell. If the `marimo` command is unavailable, use `python -m marimo edit qxycell_workflow.py`.

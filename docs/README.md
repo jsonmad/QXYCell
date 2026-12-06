@@ -6,7 +6,7 @@
 | My QuPath exports are ready | [Import cells, assign regions and apply thresholds](04_running_workflow.md#core-staged-workflow) |
 | I already have a QXYCell `.h5ad` | [Open the saved analysis](09_anndata_and_outputs.md#load) |
 
-For setup, follow [local installation](04_running_workflow.md#install-locally) or [Marimo on the OVD](04_running_workflow.md#start-marimo-on-the-ovd).
+To work in your preferred Python editor, notebook or terminal, [install QXYCell locally](04_running_workflow.md#install-locally) or [use the shared OVD environment](04_running_workflow.md#use-qxycell-on-the-ovd).
 
 ## Analysis tasks
 
