@@ -179,7 +179,7 @@ successful application.
 
 ## Revise and rerun
 
-After editing the YAML, rerun `qxy.celltype(adata, reviewed_yaml)` and compare counts and rule diagnostics. For earlier inputs, see [what to rerun after changes](09_anndata_and_outputs.md#what-to-rerun-after-changes).
+After editing the YAML, rerun `qxy.celltype(adata, reviewed_yaml)` and compare counts and rule diagnostics. For earlier inputs, see [what to rerun after changes](04_running_workflow.md#what-to-rerun-after-changes).
 
 ## Common problems
 

@@ -56,7 +56,7 @@ For specimen metadata, use one row per specimen and join on `Sample` using the f
 
 Give tissue regions labels such as `Tumour` or `Stroma`. A cell inside both `Sample_A` and `Tumour` keeps its sample ID and receives `True` in `adata.obs["annotation__Tumour"]`. Regions with different labels can overlap. Multiple polygons with the same region label produce one boolean membership flag per cell.
 
-For artefacts, use a common string in the labels, such as `Ignore_fold` and `Ignore_edge`. After importing the annotations, run `qxy.remove_cells(adata, remove_cells="ignore")` to exclude cells in those regions. If an exclusion changes after filtering, follow the [rerun table](09_anndata_and_outputs.md#what-to-rerun-after-changes).
+For artefacts, use a common string in the labels, such as `Ignore_fold` and `Ignore_edge`. After importing the annotations, run `qxy.remove_cells(adata, remove_cells="ignore")` to exclude cells in those regions. If an exclusion changes after filtering, follow the [rerun table](04_running_workflow.md#what-to-rerun-after-changes).
 
 For a TMA, create and label the grid **before cell detection**. QXYCell derives `CoreID` from QuPath’s `TMA Core` measurement column. [TMA core identity](#tma-core-identity)
 

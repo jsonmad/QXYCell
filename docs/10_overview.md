@@ -11,4 +11,5 @@ QXYCell combines the cell measurement table (intensities and coordinates), thres
 | Sample annotations and TMA cores | [Sample metadata](05_metadata.md#prepare-the-metadata-table) |
 | Cell-type rules and expert review | [Cell typing](06_cell_typing.md) |
 | Plot defaults and spatial neighbourhoods | [Plotting](07_plotting.md) · [Cellular neighbourhoods](08_cellular_neighbourhoods.md) |
-| Outputs, AnnData fields and rerun rules | [AnnData structure and outputs](09_anndata_and_outputs.md) |
+| Outputs and AnnData fields | [AnnData structure and outputs](09_anndata_and_outputs.md) |
+| Restarting after a change | [What to rerun after changes](04_running_workflow.md#what-to-rerun-after-changes) |
