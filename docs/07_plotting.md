@@ -1,9 +1,13 @@
 # Plotting
 
-QXYCell provides spatial, categorical, and heatmap functions for cell types,
-cellular neighbourhoods, marker measurements, annotations, and cell
-boundaries. Plotting functions reuse the active output folder and consistent
-category palettes stored in AnnData.
+| Question | Figure |
+|---|---|
+| Where are the cells, and do the regions align? | [Centroid map](#spatial-plots), [cell boundaries](#cell-boundaries) or [annotation overlay](#annotation-polygons) |
+| How frequent is each cell type? | [Stacked bar by image, sample or group](#stacked-bar-plots) |
+| Which markers distinguish my cell types? | [Marker heatmaps](#marker-heatmaps) for the fraction positive or the relative mean intensity |
+| How do neighbourhood proportions vary across samples? | [Neighbourhood heatmap](#cellular-neighbourhood-heatmaps) |
+
+Figures are written under the active run’s `plots/` folder.
 
 ## Spatial plots
 
@@ -32,19 +36,13 @@ Explicit `save_prefix` or `filename_prefix` values override the default naming.
 Cells with missing sample values are excluded by default. Use
 `include_missing_samples=True` only when a separate `nan` panel is wanted.
 
-Common layout controls:
+The coloured layer excludes `Unknown` and `Negative` labels. Their cells remain in the grey background. Increase `underlay_alpha` and `underlay_size` if they are difficult to see. Use `combined=True` for a multipanel figure or `fixed_window_um` for a common physical field of view.
+
+Coordinates come from `adata.obsm["spatial"]`. If a centroid export with whole-number coordinates raises a NumPy casting error when centring the plot, convert the array before plotting:
 
 ```python
-qxy.plot_spatial(adata, combined=True, max_cols=3)
-qxy.plot_spatial(adata, samples=["image_A.ome.tif", "image_B.ome.tif"])
-qxy.plot_spatial(adata, fixed_window_um=11500)
-qxy.plot_spatial(adata, center_method="median")
-qxy.plot_spatial(adata, auto_figsize=True)
-qxy.plot_spatial(adata, flip_y=False)
+adata.obsm["spatial"] = adata.obsm["spatial"].astype(float)
 ```
-
-Spatial plots default to bounding-box centering and image-viewer y-axis
-orientation. Coordinates come from `adata.obsm["spatial"]`.
 
 Use a complete AnnData object as a grey underlay while plotting categories
 from a filtered object:
@@ -104,10 +102,7 @@ After `qxy.simple_image_names()`, the default `image_col="Image"` uses
 use the short `Image` labels. The `images` filter accepts either short labels or
 original image names. An explicit alternative `image_col` is used as supplied.
 
-Useful controls include `images`, `colors`, `underlay_cmap`,
-`underlay_alpha`, `fill_alpha`, `boundary_linewidth`, `cell_underlay`,
-`underlay_bins`, `flip_y`, `figsize`, and `dpi`. Annotation-polygon diagnostic
-plots are PNG-only.
+Adjust `boundary_linewidth` for outlines or `underlay_alpha` for the background density. The diagnostic plot is saved as a PNG.
 
 ## Figure formats
 
@@ -185,6 +180,8 @@ qxy.plot_marker_intensity_heatmap(
 )
 qxy.plot_marker_positivity_heatmap(adata, row_strip=True)
 qxy.plot_marker_positivity_heatmap(adata, category_col="cn")
+# Compare annotated samples using the same marker intensities.
+qxy.plot_marker_intensity_heatmap(adata, category_col="Sample")
 ```
 
 When `markers=None`, heatmaps use the exact threshold source measurement,
@@ -201,7 +198,7 @@ qxy.plot_cn_heatmap(adata)
 # Force one column per QuPath image.
 qxy.plot_cn_heatmap(adata, sample_col="Image")
 
-# Cell-type composition per CN; rows sum to 1.
+# Distribution of samples within each CN; rows sum to 1.
 qxy.plot_cn_heatmap(adata, normalize="cn")
 
 # Produce both normalizations.
@@ -223,6 +220,7 @@ QXYCell resolves Crameri scientific colormap aliases automatically. If
 | Alias | Type | Typical use |
 |---|---|---|
 | `batlow` | Sequential | Positivity and CN abundance |
+| `batlowS` | Discrete | Sample discrete colours from the Batlow palette |
 | `roma` | Diverging | Z-scored intensity |
 | `vik` | Diverging | Z-scored intensity with cooler tones |
 
@@ -254,5 +252,4 @@ adata.uns["qxycell"]["palettes"].pop("celltype")  # or "cn"
 - Build neighbourhood labels with the
   [cellular-neighbourhood guide](08_cellular_neighbourhoods.md).
 - Review the stored object in [AnnData and outputs](09_anndata_and_outputs.md).
-- See every plotting parameter in the
-  [function reference](11_function_reference.md).
+- Look up plotting calls in the [function reference](11_function_reference.md#plotting-commands).

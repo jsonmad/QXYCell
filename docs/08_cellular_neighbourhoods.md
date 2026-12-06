@@ -44,8 +44,7 @@ qxy.save(
 )
 ```
 
-This changes the analysed cell population and therefore the neighbour graph.
-Record and report any filtering decision.
+Including many `Unknown` cells can produce clusters dominated by unassigned cells. Excluding them changes which remaining cells are nearest neighbours. Record the decision and, when it matters for interpretation, compare results from the two populations.
 
 ## Build local composition profiles
 
@@ -164,18 +163,7 @@ qxy.plot_stacked_bar(
 )
 ```
 
-Create a neighbourhood-abundance heatmap across samples:
-
-```python
-# CN fractions within each Sample; falls back to Image when Sample is absent.
-qxy.plot_cn_heatmap(adata_cn)
-
-# Add an experimental-condition strip when metadata are available.
-qxy.plot_cn_heatmap(adata_cn, condition_col="group")
-
-# Also show the sample origin of each neighbourhood.
-qxy.plot_cn_heatmap(adata_cn, normalize="both")
-```
+For neighbourhood fractions within a sample, use `qxy.plot_cn_heatmap(adata_cn)`. For the sample distribution within each neighbourhood, use `normalize="cn"`. See [neighbourhood heatmaps](07_plotting.md#cellular-neighbourhood-heatmaps) for grouping and display options.
 
 Neighbourhood classes are descriptive summaries of local composition. Review
 their spatial distribution, dominant cell types, sample balance, and stability

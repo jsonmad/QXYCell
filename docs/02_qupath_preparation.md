@@ -4,9 +4,9 @@
 
 This guide covers the QuPath actions and exports for QXYCell.
 
-## What QXYCell needs
+## How to prepare QuPath exports for QXYCell
 
-Keep exported inputs inside one QuPath project folder and pass that folder to QXYCell. It searches subfolders recursively. Keep QXYCell outputs beside—not inside—the project folder.
+QXYCell requires the cell measurement table exported from QuPath (CSV or TSV) containing at minimum `Image`, `Object ID`, `Centroid X µm`, `Centroid Y µm` and at least one marker intensity column with `mean` or `median` in its name.
 
 | Asset | When needed | QXYCell requirement |
 |---|---|---|
@@ -16,33 +16,51 @@ Keep exported inputs inside one QuPath project folder and pass that folder to QX
 | Single-measurement classifier JSON | Classifier-derived thresholds | Simple classifier JSON saved below the project folder |
 | Reviewed threshold table | Table-derived thresholds | Reviewed per-image TSV/CSV |
 
-The only unconditional input is the cell measurement table. The others enable the associated QXYCell features.
+Use the centroid coordinates from the measurement table for spatial point plots. Export additional files according to the features you need.
 
 ## Standard route
 
 ### 1. Verify image
 
-Open each project image and confirm the intended fluorescence series, expected
-channels, and no obvious channel misregistration.
+Open each project image in QuPath. Confirm the fluorescence series, check each channel name against your panel, and inspect channel alignment.
+
+For batch analysis, the channel name for each marker must match exactly across all images, including spelling, capitalisation, spacing and punctuation. Correct any differences in QuPath before measuring cells.
 
 ### 2. Create annotations
 
-Use a QuPath drawing tool to create the analysis regions, give each exported
-annotation a meaningful classification or name, then save the image data.
+#### Multiple samples in one image
 
-- Include `sample` anywhere in a sample-boundary name, for example
-  `Sample_01` or `sample_tumour`. QXYCell imports the complete annotation name
-  into a single reference column as `adata.obs["Sample"]`.
-- Use unique, non-overlapping sample annotations. Cells in more than one sample
-  annotation become `Ambiguous` and are reported as conflicts.
-- Use a shared text string for regions to exclude, for example `Ignore_fold`
-  and `Ignore_edge`. Later use the same word with
-  `qxy.remove_cells(adata, remove_cells="ignore")`.
-- Other annotations become boolean `annotation__<safe_label>` columns.
+All specimens in the same image share the QuPath `Image` value. Use sample annotations to record which specimen each cell belongs to.
 
-**Important:** For a TMA, create and label the grid before cell detection. QXYCell derives
-`CoreID` only from QuPath's measurement-table column named exactly `TMA Core`,
-not from annotation GeoJSON.
+1. Draw a polygon around each specimen and set its **Name** to `Sample_<specimen ID>`, for example `Sample_P017`. Give each distinct specimen a unique label across the project. If a specimen has separate fragments, draw a polygon around each fragment and reuse that specimen’s label.
+2. Leave these named polygons unclassified. QXYCell looks for `sample` in both the name and the classification, ignoring case. Adding the class `Sample` to a named sample polygon introduces an extra sample label for the same area.
+3. Save the image data and export all annotations for the image together in one GeoJSON file. For example, save the annotations for `slide01.ome.tif` as `slide01.geojson`. Import them with `qxy.add_annotations` using the image’s verified pixel size. [GeoJSON export instructions](#5-export-annotations-and-import)
+
+QXYCell assigns `adata.obs["Sample"]` from the location of each cell’s centroid.
+
+| Where the cell centroid falls | `Sample` value |
+|---|---|
+| Within a single distinct sample label | The full specimen label, for example `Sample_P017` |
+| Outside all sample polygons | Missing (`NaN`). The cell stays in the dataset. |
+| Within polygons with different sample labels | `Ambiguous`. Correct the overlap in QuPath and re-export. Conflicts can interrupt checkpoint saving. |
+
+After import, check the cell counts by image and sample. Include cells with a missing sample label so you can see how many fell outside the polygons.
+
+```python
+print(adata.obs.groupby(["Image", "Sample"], observed=True, dropna=False).size())
+```
+
+For specimen metadata, use one row per specimen and join on `Sample` using the full annotation label. [Sample metadata guide](05_metadata.md#add-metadata)
+
+<a name="annotation-behavior"></a>
+
+#### Tissue regions and exclusions
+
+Give tissue regions labels such as `Tumour` or `Stroma`. A cell inside both `Sample_A` and `Tumour` keeps its sample ID and receives `True` in `adata.obs["annotation__Tumour"]`. Regions with different labels can overlap. Multiple polygons with the same region label produce one boolean membership flag per cell.
+
+For artefacts, use a common string in the labels, such as `Ignore_fold` and `Ignore_edge`. After importing the annotations, run `qxy.remove_cells(adata, remove_cells="ignore")` to exclude cells in those regions. If an exclusion changes after filtering, follow the [rerun table](09_anndata_and_outputs.md#what-to-rerun-after-changes).
+
+For a TMA, create and label the grid **before cell detection**. QXYCell derives `CoreID` from QuPath’s `TMA Core` measurement column. [TMA core identity](#tma-core-identity)
 
 ### 3. Segment and review cells
 
@@ -77,17 +95,9 @@ boundaries are biologically appropriate; review remains required.
 5. Save `measurements.csv` or `measurements.tsv` below the project folder,
    for example in `qxycell_input/`.
 
-The required columns are exactly:
+QXYCell also recognises the older encoded coordinate headers `Centroid X ¬µm` and `Centroid Y ¬µm`.
 
-```text
-Image
-Object ID
-Centroid X µm
-Centroid Y µm
-```
-
-For a TMA, retain the exact `TMA Core` column. One export may contain several
-images. Do not resave large tables in spreadsheet software: it can alter
+For a TMA, retain the exact `TMA Core` column. Do not resave large tables in spreadsheet software: it can alter
 headers, identifiers, or row counts.
 
 ### 5. Export annotations and import
@@ -111,16 +121,11 @@ For each annotated image:
 `slide01-annotations.geojson` does not match `slide01.ome.tif`. QXYCell uses
 this stem match to assign annotation geometry to the correct cell rows.
 
-Then import cells and GeoJSON:
+During the [staged workflow](04_running_workflow.md#core-staged-workflow), import the GeoJSON using the verified pixel calibration and check its alignment with the cell centroids.
 
-```python
-adata = qxy.import_cells(project_dir)
-qxy.add_annotations(adata)
-```
+<a name="calibration-annotations-and-thresholds"></a>
 
-Inspect a spatial overlay before downstream analysis.
-
-## Calibration, annotations, and thresholds
+## Calibration and thresholds
 
 ### Pixel calibration
 
@@ -134,39 +139,18 @@ qxy.add_annotations(adata, pixel_size_um=0.325)
 
 Do not average unequal pixel dimensions.
 
-### Annotation behavior
-
-Annotations containing `Sample` create `adata.obs["Sample"]`; other labels
-create `annotation__<label>` columns. Use `Ignore` in artifact-region labels
-and remove those cells with:
-
-```python
-adata = qxy.remove_cells(adata, remove_cells="ignore")
-```
-
-Changed Ignore polygons require reimporting measurements, refreshing
-annotations, and removing cells again.
-
 ### Threshold tables and refinement
 
-Apply classifier JSON thresholds directly with
-`qxy.threshold_from_classifiers(adata)`, or apply a reviewed table with
-`qxy.threshold_from_table(adata, threshold_file)`. A classifier run writes
-`thresholds/classifier_thresholds.tsv` with one threshold column per image.
-Copy or rename that table before manually adjusting values, then apply the
-reviewed copy with `qxy.threshold_from_table()`.
+A cell is positive when its measured intensity is greater than or equal to the cutoff. Choose the final source for the positivity calls.
 
-To begin from a fresh table instead, run:
+| Starting point | Action |
+|---|---|
+| Reviewed QuPath classifiers | Run `qxy.threshold_from_classifiers(adata)`. It writes the applied values to `thresholds/classifier_thresholds.tsv` in the run folder. |
+| Classifier values that need adjustment | **Copy** that TSV to a new filename before editing. Each classifier run replaces the generated file. Apply the reviewed copy with `qxy.threshold_from_table(adata, reviewed_file)`. |
+| A blank table or competing classifiers | Run `qxy.generate_threshold_table(project_dir, output_dir=output_dir)`. It returns a timestamped TSV. Review each marker and enter a numeric value for each image, then apply that file with `qxy.threshold_from_table`. |
+| An existing reviewed CSV or TSV | Pass its path directly to `qxy.threshold_from_table`. Per-image headers match the QuPath image names. When `Image` has been shortened, the default matching uses `Image_original`. |
 
-```python
-threshold_file = qxy.generate_threshold_table(project_dir)
-# Review every marker and image value, then:
-qxy.threshold_from_table(adata, threshold_file)
-```
-
-Classifier-only thresholding refuses conflicting JSON definitions. Generated
-tables preserve conflict information and require a numeric value for every
-affected image before table thresholding can run.
+Different thresholds for the same measurement and image scope are a classifier conflict. The check report lists the candidates in `tables/classifier_conflicts.csv`. A generated table preserves the candidate names, sources and thresholds and leaves the affected image values blank. Direct classifier thresholding rejects the conflict. Fill all image values on a conflict-marked row before applying the reviewed table. Measurement import can proceed while thresholds are under review.
 
 ## Optional assets
 
@@ -199,7 +183,7 @@ table.
 Cell GeoJSON is optional, but required for `cell_polygon_wkt` and cell-boundary
 plots. For each image:
 
-1. Select cell detection objects, not annotations.
+1. Choose **Objects > Select > Select detections > Select cells**.
 2. Choose the GeoJSON export command and export a `FeatureCollection` without
    measurements.
 3. Preserve QuPath Object IDs and save as `<image-stem>-cells.geojson`, for
@@ -239,18 +223,19 @@ the exported inputs above must remain inside it.
 | No measurement file is found | Rename it to include `measurement`, or use `detections.csv` / `detections.tsv`. |
 | Required columns are missing | Re-export cells with `Image`, `Object ID`, `Centroid X µm`, and `Centroid Y µm`; do not edit headers. |
 | Annotations are found but not assigned | Match each GeoJSON filename stem to `Image`. |
+| Saving annotations fails at `sample_assignment/conflict_examples` | Check for cells inside overlapping regions with different sample labels. Correct the boundaries in QuPath, export again and rebuild from measurements in a fresh output folder. |
 | Cell polygons are missing | Export cell objects rather than annotations and preserve the matching Object IDs. |
 
 ## Final checklist
 
-- [ ] Intended image series and channels verified.
+- [ ] Intended image series and channels verified. For batch analysis, channel names match exactly across images.
 - [ ] Segmentation reviewed across representative regions.
 - [ ] Measurement export contains every required column and, for TMA, `TMA Core`.
-- [ ] Annotation filenames match their image stems.
+- [ ] If using annotations, each annotation filename matches its image stem.
 - [ ] Cell GeoJSON is named `<image-stem>-cells.geojson` and retains the
   measurement-export Object IDs, when used.
 - [ ] Classifier JSONs are simple single-measurement classifiers, when used.
-- [ ] Spatial overlay alignment reviewed after import.
+- [ ] If using GeoJSON, review overlay alignment after import.
 
 ## Official references
 

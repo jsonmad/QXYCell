@@ -62,9 +62,8 @@ whitespace is removed. Choose an AnnData identifier column whose values refer
 to the same units as the metadata rows:
 
 - `Image` for one metadata row per QuPath image.
-- `Sample` for regions defined by annotations containing `Sample` in their
-  names.
-- `CoreID` for one metadata row per imported TMA core.
+- `Sample` for one metadata row per specimen when several specimens share an image. Use the full sample annotation label as the key. [Multiple samples in one image](02_qupath_preparation.md#multiple-samples-in-one-image)
+- `CoreID` for one metadata row per imported TMA core. Import creates the categorical identifier from QuPath’s exact `TMA Core` measurement column. Cells with an empty or unassigned core have a missing ID. Use `adata.obs["CoreID"].value_counts(dropna=False)` to see both assigned and missing cells. For the export step, see [TMA core identity](02_qupath_preparation.md#tma-core-identity).
 
 Inspect the available identifiers before importing metadata:
 

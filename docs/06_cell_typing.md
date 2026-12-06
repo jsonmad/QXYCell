@@ -1,66 +1,10 @@
 # Cell typing
 
-QXYCell reads marker thresholds from single-measurement classifiers saved in
-the QuPath project or from a threshold table and applies them to determine
-marker positivity for each cell. QXYCell then generates a prompt for drafting
-ordered cell-type rules in YAML. The user—a biology domain expert—reviews the
-YAML logic, after which QXYCell applies the reviewed rules to AnnData and
-assigns a cell-type label to each cell.
+QXYCell assigns a cell type from ordered rules in a reviewed YAML file. Use this guide to write rules, check which cells they capture, and investigate unexpected assignments.
 
 ## Prerequisites
 
-Apply one final threshold source before cell typing: classifier JSON values as
-applied, or a reviewed threshold table. Classifier values can be used as the
-starting point for a copied and manually refined table; that reviewed table is
-then the final source.
-
-### Apply saved QuPath classifiers
-
-```python
-qxy.threshold_from_classifiers(adata)
-```
-
-This reads the saved single-measurement classifier JSON files from the QuPath
-project, applies their thresholds, and writes the applied values to
-`thresholds/classifier_thresholds.tsv` in the active output folder.
-
-### Refine classifier-derived values in a table
-
-Copy or rename `thresholds/classifier_thresholds.tsv` before editing it,
-because another classifier run replaces that file. Review and change the copied
-per-marker, per-image values, then apply the copied table:
-
-```python
-qxy.threshold_from_table(adata, "/path/to/reviewed_thresholds.tsv")
-```
-
-### Generate and apply a threshold table
-
-QXYCell can generate a fresh editable table from the measurement columns and
-available classifier thresholds in the QuPath project:
-
-```python
-threshold_table = qxy.generate_threshold_table(
-    "/path/to/qupath_project",
-    output_dir="/path/to/output",
-)
-```
-
-The returned path points to a timestamped TSV in the output folder's
-`thresholds/` directory. The table has one threshold column for each image.
-Review every row and enter a numeric value for every image before applying it.
-Conflict-marked rows may contain blank image values that must be resolved
-during this review.
-
-Apply the reviewed table using the returned path:
-
-```python
-qxy.threshold_from_table(adata, threshold_table)
-```
-
-An existing reviewed CSV or TSV can be supplied directly instead. Table-based
-thresholding uses only the named file and does not fall back to the classifier
-JSON files.
+Apply the classifier JSON values or a reviewed threshold table before writing rules. See [threshold tables and refinement](02_qupath_preparation.md#threshold-tables-and-refinement) for both routes and the steps for adjusting individual images.
 
 Thresholding creates `adata.obs["<MARKER>_pos"]` columns. Cell-type rules use
 the marker portion of those names exactly, including compartment suffixes such
@@ -235,13 +179,7 @@ successful application.
 
 ## Revise and rerun
 
-Rerunning `qxy.celltype()` replaces columns owned by the previous YAML,
-including feature columns no longer present in the new logic. It does not
-require reimporting measurements.
-
-If thresholds change, rerun the selected Stage 3 threshold method first, then
-regenerate or review the YAML and rerun cell typing. Thresholding removes or
-marks stale the dependent prompt, cell-type, and post-analysis outputs.
+After editing the YAML, rerun `qxy.celltype(adata, reviewed_yaml)` and compare counts and rule diagnostics. For earlier inputs, see [what to rerun after changes](09_anndata_and_outputs.md#what-to-rerun-after-changes).
 
 ## Common problems
 

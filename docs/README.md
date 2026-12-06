@@ -1,110 +1,26 @@
 # QXYCell documentation
 
-Prepare a QuPath multiplex-immunofluorescence project folder and convert its single-cell data into an analysis-ready AnnData object.
+| Where are you starting? | Open |
+|---|---|
+| I have images or a QuPath project | [Prepare and export the cell measurements](02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell) |
+| I have exported my measurements | [Run the staged workflow](04_running_workflow.md#core-staged-workflow) |
+| I already have a QXYCell `.h5ad` | [Open the saved analysis](09_anndata_and_outputs.md#load) |
 
-## Start with QuPath preparation
+For setup, follow [local installation](04_running_workflow.md#install-locally) or [Marimo on the OVD](04_running_workflow.md#start-marimo-on-the-ovd).
 
-Verify image channels and square-pixel calibration, segment cells, and export the exact measurement and GeoJSON assets QXYCell expects. QXYCell defaults to 0.28 µm/pixel; supply the verified value when it differs.
+## Analysis tasks
 
-[Start with the quick guide](01_qupath_quick_start.md) · [Read the detailed preparation guide](02_qupath_preparation.md)
+| I want to… | Guide |
+|---|---|
+| Identify several biopsies or specimens in one QuPath image | [Multiple samples in one image](02_qupath_preparation.md#multiple-samples-in-one-image) |
+| Change a marker cutoff for one image or resolve competing classifiers | [Threshold tables and refinement](02_qupath_preparation.md#threshold-tables-and-refinement) |
+| Attach project metadata to images, samples or TMA cores | [Sample metadata](05_metadata.md#prepare-the-metadata-table) |
+| Write cell-type rules or understand an unexpected assignment | [Cell typing](06_cell_typing.md) |
+| Plot cell locations, outlines, marker heatmaps or proportions | [Plotting](07_plotting.md) |
+| Calculate local cell-type composition and find neighbourhood labels | [Cellular neighbourhoods](08_cellular_neighbourhoods.md) |
+| Work out what to rerun after editing exclusions, thresholds or YAML | [What to rerun after changes](09_anndata_and_outputs.md#what-to-rerun-after-changes) |
+| Find a field, output file or stage record | [AnnData structure and outputs](09_anndata_and_outputs.md) |
 
-## The core staged workflow
+## Reference
 
-Build the analysis one checkpoint at a time. Every successful stage refreshes the active H5AD, `cells_obs.csv`, and `markers_var.csv`.
-
-1.  **Measurements:** create the base AnnData.
-2.  **Annotations:** add or replace GeoJSON-derived data.
-3.  **Optional artifact regions:** remove cells inside `ignore` annotations drawn around tissue or staining artifacts.
-4.  **Thresholds:** use classifier JSON values directly or apply a reviewed threshold table. Classifier values can be copied into a table and refined manually.
-5.  **Prompt:** generate the LLM prompt used to draft the YAML.
-6.  **Cell types:** apply the reviewed YAML.
-7.  **Optional plotting:** save spatial cell-type plots.
-
-```python
-import qxycell as qxy
-
-adata = qxy.import_cells("/path/to/qupath_project")
-qxy.add_annotations(adata, pixel_size_um=0.28)
-
-# Optional: remove cells in tissue/staining artifact annotations
-qxy.remove_cells(adata, remove_cells="ignore")
-
-# Use classifier values directly, or copy their generated table, review it, and
-# apply that table as the final threshold source:
-qxy.threshold_from_classifiers(adata)
-# Saves/replaces thresholds/classifier_thresholds.tsv
-# qxy.threshold_from_table(adata, "thresholds.tsv")
-
-qxy.celltype_prompt(adata, context="Describe the tissue and expected populations")
-# Pause here, review the generated YAML with an expert, then:
-qxy.celltype(adata, "/path/to/celltype_logic.yaml")
-qxy.plot_spatial(adata, category_col="celltype", show=False)
-```
-
-**Designed for iteration:** new GeoJSON, thresholds, prompts, or YAML replace that stage’s prior outputs and invalidate dependent downstream results. Because ignored-region removal deletes cells, changed ignore polygons require rerunning measurements, annotations, and ignored-region removal in order.
-
-[Read the staged workflow guide](10_overview.md) · [See every stage parameter](11_function_reference.md)
-
-## User guides
-
-### Run QXYCell
-
-Staged checkpoints, rerun rules, output folders, validation, and the workflow shortcut.
-
-[Follow the staged workflow](04_running_workflow.md)
-
-### Sample metadata
-
-Match experimental, clinical, and batch fields to images, samples, or TMA cores.
-
-[Add sample metadata](05_metadata.md)
-
-### Cell typing
-
-Generate, review, apply, diagnose, and revise marker-positivity rules.
-
-[Assign cell types](06_cell_typing.md)
-
-### Plotting
-
-Spatial plots, cell boundaries, annotation polygons, bars, heatmaps, formats, and palettes.
-
-[Create figures](07_plotting.md)
-
-### Cellular neighbourhoods
-
-Build local composition profiles, cluster them, and review neighbourhood labels.
-
-[Analyse neighbourhoods](08_cellular_neighbourhoods.md)
-
-### AnnData and outputs
-
-Stored fields, dataset summaries, provenance, output locations, flat-file exports, and save/load behavior.
-
-[Inspect the data model](09_anndata_and_outputs.md)
-
-## Reference documentation
-
-### Overview
-
-Follow the staged workflow, rerun rules, inputs, outputs, and AnnData model.
-
-[Open overview](10_overview.md)
-
-### Function reference
-
-Python and command-line functions, parameters, and outputs.
-
-[Open reference](11_function_reference.md)
-
-### Function examples
-
-Reproducible examples generated from a synthetic QuPath project folder.
-
-[Open examples](12_function_examples.md)
-
-### GitHub README
-
-Project overview, installation, minimal quick start, and links to every guide.
-
-[Open README](../README.md)
+[Python functions and CLI commands](11_function_reference.md) · [Examples of inspecting results](12_function_examples.md)
