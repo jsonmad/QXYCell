@@ -6,7 +6,7 @@
 | My QuPath exports are ready | [Import cells, assign regions and apply thresholds](04_running_workflow.md#core-staged-workflow) |
 | I already have a QXYCell `.h5ad` | [Open the saved analysis](09_anndata_and_outputs.md#load) |
 
-To work in your preferred Python editor, notebook or terminal, [install QXYCell locally](04_running_workflow.md#install-locally) or [use the shared OVD environment](04_running_workflow.md#use-qxycell-on-the-ovd).
+[Set up the QXYCell environment](04_running_workflow.md#install-locally) for your preferred Python editor, notebook or terminal.
 
 ## Analysis tasks
 
