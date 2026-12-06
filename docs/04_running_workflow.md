@@ -1,6 +1,6 @@
 # Running the staged QXYCell workflow
 
-Use this workflow on a QuPath project folder containing an exported cell measurement table. If you already have a QXYCell `.h5ad`, [reload the saved object](09_anndata_and_outputs.md#load).
+Start with the QuPath project folder containing your **cell measurement table** (CSV or TSV), **threshold classifier JSONs** and **annotation GeoJSONs**. For file formats and naming, see [Prepare QuPath data](02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell). If you already have a QXYCell `.h5ad`, [reload the saved object](09_anndata_and_outputs.md#load).
 
 ## Install locally
 
@@ -31,11 +31,11 @@ Save the notebook as a Python file. To reopen it later, use `marimo edit qxycell
 
 ## Core staged workflow
 
-Run the blocks in order in the same Python session. See the [required measurement fields and optional exports](02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell).
+Run the blocks in order in the same Python session.
 
 **Import the measurements.** One measurement table can contain cells from several images. Set `project_dir` to the QuPath project folder. QXYCell searches that folder and its subfolders for measurement tables. Set `output_dir` to a new folder outside the project for each independent run.
 
-The import creates the AnnData object and saves the initial H5AD checkpoint. Its centroids are sufficient for a spatial point plot.
+The import saves the initial H5AD checkpoint with one row per cell, its centroid coordinates and its marker intensities.
 
 ```python
 import qxycell as qxy
@@ -47,7 +47,7 @@ adata = qxy.import_cells(project_dir, output_dir=output_dir)
 
 <a name="explicit-pixel-size"></a>
 
-**Import annotations or cell boundaries if you exported GeoJSON.** Supply the square-pixel size verified in QuPath. For slides containing several specimens, follow [Multiple samples in one image](02_qupath_preparation.md#multiple-samples-in-one-image) to check the sample assignments. For [tissue regions and exclusions](02_qupath_preparation.md#tissue-regions-and-exclusions), use the region labels from QuPath.
+**Assign cells to annotated regions.** QXYCell uses each cell’s centroid to identify which sample, tissue-region and exclusion polygons contain it. Supply the square-pixel size verified in QuPath. The same call also imports cell outlines if you exported a separate cell-boundary GeoJSON. Check [sample assignments](02_qupath_preparation.md#multiple-samples-in-one-image) and [tissue-region and exclusion labels](02_qupath_preparation.md#tissue-regions-and-exclusions).
 
 ```python
 qxy.add_annotations(adata, pixel_size_um=0.28)  # replace with your calibration

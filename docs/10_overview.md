@@ -3,7 +3,7 @@
 <a name="core-staged-workflow"></a>
 <a name="technical-overview"></a>
 
-QXYCell stores QuPath cell measurements and spatial coordinates in an AnnData file. The [staged workflow](04_running_workflow.md#core-staged-workflow) covers import, thresholding, cell typing and plotting.
+QXYCell combines the cell measurement table (intensities and coordinates), threshold classifier JSONs (marker cutoffs) and annotation GeoJSONs (sample and tissue regions) from a QuPath project in an AnnData analysis. The [staged workflow](04_running_workflow.md#core-staged-workflow) shows how to use these files to assign and plot cell types.
 
 | Topic | Current guide |
 |---|---|

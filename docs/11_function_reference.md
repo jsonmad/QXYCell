@@ -6,7 +6,7 @@ The calls below use `import qxycell as qxy`. For all keyword arguments and defau
 
 | Call | Result |
 |---|---|
-| `qxy.check(project_dir)` | Returns a `qxy.CheckReport` with discovered files, warnings and errors. Writes reports to a sibling check folder. Use `count_rows=True` for measurement row counts or `threshold_file=` to check a specific table. |
+| `qxy.check(project_dir)` | Checks the cell measurement tables, threshold classifier JSONs and annotation GeoJSONs in the project. Returns a `qxy.CheckReport` and writes reports to a sibling check folder. Use `count_rows=True` for measurement row counts or `threshold_file=` to check a specific table. |
 | `qxy.import_cells(project_dir, output_dir=run_dir)` | Returns AnnData with marker intensities and spatial centroids. Writes the base H5AD and observation/marker tables. Omit `output_dir` for a timestamped sibling folder. |
 | `qxy.add_annotations(adata, pixel_size_um=0.28)` | Imports GeoJSON membership and available cell polygons, updates the checkpoint and returns a summary. Supply the verified calibration for your image. |
 | `qxy.dataset_summary(adata, sample_col="Image")` | Returns descriptive tables and paths and writes an HTML report under `dataset_summary/`. |

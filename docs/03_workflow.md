@@ -2,7 +2,7 @@
 
 <a name="forward-workflow"></a>
 
-The [staged workflow](04_running_workflow.md#core-staged-workflow) covers the order of analysis from measurement import to a spatial cell-type plot.
+The [staged workflow](04_running_workflow.md#core-staged-workflow) imports the cell measurement table, assigns cells to regions from the annotation GeoJSONs and applies marker cutoffs from the threshold classifier JSONs. It then uses reviewed rules to assign and plot cell types.
 
 ## Rerun dependencies
 

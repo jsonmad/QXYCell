@@ -2,8 +2,8 @@
 
 | Where are you starting? | Open |
 |---|---|
-| I have images or a QuPath project | [Prepare and export the cell measurements](02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell) |
-| I have exported my measurements | [Run the staged workflow](04_running_workflow.md#core-staged-workflow) |
+| I have images or a QuPath project | [Prepare the cell measurement table, threshold classifier JSONs and annotation GeoJSONs](02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell) |
+| My QuPath exports are ready | [Import cells, assign regions and apply thresholds](04_running_workflow.md#core-staged-workflow) |
 | I already have a QXYCell `.h5ad` | [Open the saved analysis](09_anndata_and_outputs.md#load) |
 
 For setup, follow [local installation](04_running_workflow.md#install-locally) or [Marimo on the OVD](04_running_workflow.md#start-marimo-on-the-ovd).
