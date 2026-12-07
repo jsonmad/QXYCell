@@ -28,21 +28,13 @@ For batch analysis, the channel name for each marker must match exactly across a
 
 #### Multiple samples in one image
 
-All specimens in the same image share the QuPath `Image` value. Use sample annotations to record which specimen each cell belongs to.
+All specimens in the same image share the QuPath `Image` value. QXYCell assigns each cell the `Sample` label of the polygon containing its centroid.
 
 1. Draw a polygon around each specimen and set its **Name** to `Sample_<specimen ID>`, for example `Sample_P017`. Give each distinct specimen a unique label across the project. If a specimen has separate fragments, draw a polygon around each fragment and reuse that specimen’s label.
-2. Leave these named polygons unclassified. QXYCell looks for `sample` in both the name and the classification, ignoring case. Adding the class `Sample` to a named sample polygon introduces an extra sample label for the same area.
+2. Leave the named polygons unclassified and keep polygons for different specimens from overlapping.
 3. Save the image data and export all annotations for the image together in one GeoJSON file. For example, save the annotations for `slide01.ome.tif` as `slide01.geojson`. Import them with `qxy.add_annotations` using the image’s verified pixel size. [GeoJSON export instructions](#5-export-annotations-and-import)
 
-QXYCell assigns `adata.obs["Sample"]` from the location of each cell’s centroid.
-
-| Where the cell centroid falls | `Sample` value |
-|---|---|
-| Within a single distinct sample label | The full specimen label, for example `Sample_P017` |
-| Outside all sample polygons | Missing (`NaN`). The cell stays in the dataset. |
-| Within polygons with different sample labels | `Ambiguous`. Correct the overlap in QuPath and re-export. Conflicts can interrupt checkpoint saving. |
-
-After import, check the cell counts by image and sample. Include cells with a missing sample label so you can see how many fell outside the polygons.
+After import, check the cell counts by image and sample.
 
 ```python
 print(adata.obs.groupby(["Image", "Sample"], observed=True, dropna=False).size())
