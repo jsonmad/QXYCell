@@ -21,7 +21,7 @@ To update your local installation later, run `git pull` and `conda env update -f
 
 ## Core staged workflow
 
-Run the blocks in order in the same Python session.
+Run the code blocks in order in the same Python session.
 
 **Import the measurements.** One measurement table can contain cells from several images. Set `project_dir` to the QuPath project folder. QXYCell searches that folder and its subfolders for measurement tables. Set `output_dir` to a new folder outside the project for each independent run.
 
