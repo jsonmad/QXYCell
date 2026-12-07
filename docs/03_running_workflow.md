@@ -1,6 +1,6 @@
 # Running the staged QXYCell workflow
 
-Start with the QuPath project folder containing your **cell measurement table** (CSV or TSV), **threshold classifier JSONs** and **annotation GeoJSONs**. For file formats and naming, see [Prepare QuPath data](02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell). If you already have a QXYCell `.h5ad`, [reload the saved object](09_anndata_and_outputs.md#load).
+Start with the QuPath project folder containing your **cell measurement table** (CSV or TSV), **threshold classifier JSONs** and **annotation GeoJSONs**. For file formats and naming, see [Prepare QuPath data](02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell). If you already have a QXYCell `.h5ad`, [reload the saved object](08_anndata_and_outputs.md#load).
 
 ## Install locally
 
@@ -58,7 +58,7 @@ print(adata.obs.filter(regex="_pos$").mean())
 
 To adjust cutoffs, see [Threshold tables and refinement](#threshold-tables-and-refinement).
 
-**Apply reviewed cell-type rules.** If you need to draft rules, `qxy.celltype_prompt(adata, context="your tissue and expected populations")` writes a prompt to `celltype/current_prompt.txt`. Have a domain expert check the YAML for marker names, exclusions and rule order before applying it. [Cell typing and diagnostics](06_cell_typing.md)
+**Apply reviewed cell-type rules.** If you need to draft rules, `qxy.celltype_prompt(adata, context="your tissue and expected populations")` writes a prompt to `celltype/current_prompt.txt`. Have a domain expert check the YAML for marker names, exclusions and rule order before applying it. [Cell typing and diagnostics](05_cell_typing.md)
 
 ```python
 summary = qxy.celltype(adata, "/path/to/celltype_logic.yaml")
@@ -69,7 +69,7 @@ qxy.plot_spatial(adata, category_col="celltype", show=True)
 <a name="checkpoints-and-active-output-folder"></a>
 <a name="annotation-and-measurement-outputs"></a>
 
-Cell typing updates the H5AD. The spatial plot writes a PNG under `plots/spatial_celltypes/`. Find the [checkpoint and exported tables](09_anndata_and_outputs.md#active-output-folder). Look up additional analyses in the [documentation index](README.md#analysis-tasks).
+Cell typing updates the H5AD. The spatial plot writes a PNG under `plots/spatial_celltypes/`. Find the [checkpoint and exported tables](08_anndata_and_outputs.md#active-output-folder). Look up additional analyses in the [documentation index](README.md#analysis-tasks).
 
 ## Threshold tables and refinement
 
@@ -86,7 +86,7 @@ For a full rebuild, use a fresh output folder so earlier reports and figures rem
 | Cell segmentation, measurements or object IDs | Re-export measurements and any matching cell boundaries, then run `qxy.import_cells`. | Reapply the spatial data, exclusions, thresholds, metadata and rules used in the original analysis. |
 | Annotation or cell-boundary GeoJSON, or pixel calibration | Run `qxy.add_annotations(adata, pixel_size_um=...)` with the verified value. | Refresh dependent thresholds, cell types and analyses. If the object has already been filtered and membership of an exclusion region may change, use the next row. |
 | An exclusion polygon changed after cells were removed | **Reimport the full measurement table**, add the updated annotations, then repeat `qxy.remove_cells` with the exclusion label. | Reapply thresholds and rules to the rebuilt cell set. Rebuild metadata joins, neighbourhoods and plots used downstream. A filtered H5AD alone cannot restore excluded rows. |
-| Classifier JSON or a reviewed threshold table | Rerun `qxy.threshold_from_classifiers` or `qxy.threshold_from_table` for the chosen source. | Review the available markers and rules, reapply cell typing and regenerate dependent results. Copy the generated classifier TSV before editing it. [Threshold refinement](04_running_workflow.md#threshold-tables-and-refinement) |
+| Classifier JSON or a reviewed threshold table | Rerun `qxy.threshold_from_classifiers` or `qxy.threshold_from_table` for the chosen source. | Review the available markers and rules, reapply cell typing and regenerate dependent results. Copy the generated classifier TSV before editing it. [Threshold refinement](03_running_workflow.md#threshold-tables-and-refinement) |
 | Context used to draft rules | Rerun `qxy.celltype_prompt`. It replaces `celltype/current_prompt.txt`. | Review the existing YAML against the revised prompt. Reapply the reviewed rules. |
 | Cell-type YAML | Run `qxy.celltype(adata, reviewed_yaml)`. | Check assignment counts and rule diagnostics. Recalculate neighbourhoods or figures that depend on those labels. |
 | Plot layout, palette or format | Rerun the plotting call. | The call writes new figure files. |

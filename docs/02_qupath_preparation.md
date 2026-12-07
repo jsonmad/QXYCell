@@ -14,7 +14,7 @@ Prepare these three QuPath exports in the project folder. Each answers a differe
 
 **Minimum for the initial cell import.** `qxy.import_cells` can create the base AnnData object from the measurement table alone. Include `Image`, `Object ID`, `Centroid X µm`, `Centroid Y µm` and at least one marker intensity column with `mean` or `median` in its name. The annotation and thresholding stages then add region membership and marker positivity.
 
-If you maintain cutoffs per image, a [reviewed threshold table](04_running_workflow.md#threshold-tables-and-refinement) can supply the cutoffs in place of classifier JSONs. For cell-outline plots, export a separate [cell-boundary GeoJSON](#cell-boundary-geojson) in addition to the annotations.
+If you maintain cutoffs per image, a [reviewed threshold table](03_running_workflow.md#threshold-tables-and-refinement) can supply the cutoffs in place of classifier JSONs. For cell-outline plots, export a separate [cell-boundary GeoJSON](#cell-boundary-geojson) in addition to the annotations.
 
 ## Standard route
 
@@ -40,7 +40,7 @@ After import, check the cell counts by image and sample.
 print(adata.obs.groupby(["Image", "Sample"], observed=True, dropna=False).size())
 ```
 
-For specimen metadata, use one row per specimen and join on `Sample` using the full annotation label. [Sample metadata guide](05_metadata.md#add-metadata)
+For specimen metadata, use one row per specimen and join on `Sample` using the full annotation label. [Sample metadata guide](04_metadata.md#add-metadata)
 
 <a name="annotation-behavior"></a>
 
@@ -48,7 +48,7 @@ For specimen metadata, use one row per specimen and join on `Sample` using the f
 
 Give tissue regions labels such as `Tumour` or `Stroma`. A cell inside both `Sample_A` and `Tumour` keeps its sample ID and receives `True` in `adata.obs["annotation__Tumour"]`. Regions with different labels can overlap. Multiple polygons with the same region label produce one boolean membership flag per cell.
 
-For artefacts, use a common string in the labels, such as `Ignore_fold` and `Ignore_edge`. After importing the annotations, run `qxy.remove_cells(adata, remove_cells="ignore")` to exclude cells in those regions. If an exclusion changes after filtering, follow the [rerun table](04_running_workflow.md#what-to-rerun-after-changes).
+For artefacts, use a common string in the labels, such as `Ignore_fold` and `Ignore_edge`. After importing the annotations, run `qxy.remove_cells(adata, remove_cells="ignore")` to exclude cells in those regions. If an exclusion changes after filtering, follow the [rerun table](03_running_workflow.md#what-to-rerun-after-changes).
 
 For a TMA, create and label the grid **before cell detection**. QXYCell derives `CoreID` from QuPath’s `TMA Core` measurement column. [TMA core identity](#tma-core-identity)
 
@@ -111,7 +111,7 @@ For each annotated image:
 `slide01-annotations.geojson` does not match `slide01.ome.tif`. QXYCell uses
 this stem match to assign annotation geometry to the correct cell rows.
 
-During the [staged workflow](04_running_workflow.md#core-staged-workflow), import the GeoJSON using the verified pixel calibration and check its alignment with the cell centroids.
+During the [staged workflow](03_running_workflow.md#core-staged-workflow), import the GeoJSON using the verified pixel calibration and check its alignment with the cell centroids.
 
 <a name="threshold-classifiers"></a>
 
@@ -122,7 +122,7 @@ During the [staged workflow](04_running_workflow.md#core-staged-workflow), impor
 3. Set the cutoff and the classes below and above it. Use live preview to check the classification across representative images and tissue regions.
 4. Save the classifier under a unique marker name in the project, for example `CD3.json`. Repeat for each marker you want to threshold.
 
-QXYCell reads simple single-measurement classifiers. It reports composite or malformed classifiers during checking. To adjust a cutoff for individual images, follow [Threshold tables and refinement](04_running_workflow.md#threshold-tables-and-refinement).
+QXYCell reads simple single-measurement classifiers. It reports composite or malformed classifiers during checking. To adjust a cutoff for individual images, follow [Threshold tables and refinement](03_running_workflow.md#threshold-tables-and-refinement).
 
 <a name="calibration-annotations-and-thresholds"></a>
 

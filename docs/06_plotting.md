@@ -105,4 +105,4 @@ Each column shows the fraction of cells in each neighbourhood for one sample (or
 
 Spatial, cell-boundary and annotation plots default to PNG. Stacked bars and heatmaps default to PDF. Heatmaps also accept `save_png`, `save_svg` and `save_tiff`.
 
-Set `cmap` on heatmaps, for example `"batlow"` for fractions or `"roma"` for Z-scored intensity. Spatial plots, stacked bars and marker heatmap row strips share category colours stored in `adata.uns["qxycell"]["palettes"]`. See the [plotting reference](11_function_reference.md#plotting-commands) for more options.
+Set `cmap` on heatmaps, for example `"batlow"` for fractions or `"roma"` for Z-scored intensity. Spatial plots, stacked bars and marker heatmap row strips share category colours stored in `adata.uns["qxycell"]["palettes"]`. See the [plotting reference](10_function_reference.md#plotting-commands) for more options.

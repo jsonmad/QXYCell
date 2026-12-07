@@ -151,7 +151,7 @@ qxy.plot_spatial(
 )
 ```
 
-The full dataset supplies the grey background when plotting a filtered copy. For sample comparisons, see [neighbourhood heatmaps](07_plotting.md#cellular-neighbourhood-heatmaps).
+The full dataset supplies the grey background when plotting a filtered copy. For sample comparisons, see [neighbourhood heatmaps](06_plotting.md#cellular-neighbourhood-heatmaps).
 
 Neighbourhood classes are descriptive summaries of local composition. Review
 their spatial distribution, dominant cell types, sample balance, and stability
@@ -159,7 +159,7 @@ across reasonable `k` and `n_cn` choices before biological interpretation.
 
 ## Outputs and saving
 
-Save the reviewed neighbourhoods. See [AnnData and outputs](09_anndata_and_outputs.md) for the stored fields and exported files.
+Save the reviewed neighbourhoods. See [AnnData and outputs](08_anndata_and_outputs.md) for the stored fields and exported files.
 
 ```python
 qxy.save(adata_cn)
@@ -180,8 +180,8 @@ qxy.save(adata_cn)
 
 ## Related documentation
 
-- Prepare reviewed labels with the [cell-typing guide](06_cell_typing.md).
-- Add experimental groups with the [sample-metadata guide](05_metadata.md).
-- See all figure controls in the [plotting guide](07_plotting.md).
+- Prepare reviewed labels with the [cell-typing guide](05_cell_typing.md).
+- Add experimental groups with the [sample-metadata guide](04_metadata.md).
+- See all figure controls in the [plotting guide](06_plotting.md).
 - Review stored arrays and save behavior in
-  [AnnData structure and outputs](09_anndata_and_outputs.md).
+  [AnnData structure and outputs](08_anndata_and_outputs.md).

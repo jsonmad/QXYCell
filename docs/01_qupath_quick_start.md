@@ -11,6 +11,6 @@ Prepare three exports in your QuPath project folder. The [preparation guide](02_
 | Save the threshold classifier JSONs | [Create one single-measurement classifier per marker](02_qupath_preparation.md#threshold-classifiers) |
 | Export the annotation GeoJSONs | [Save sample, tissue-region and exclusion polygons for each image](02_qupath_preparation.md#5-export-annotations-and-import) |
 
-For cell-outline plots, also [export cell boundaries](02_qupath_preparation.md#cell-boundary-geojson). If cutoffs vary by image, see [threshold tables and refinement](04_running_workflow.md#threshold-tables-and-refinement).
+For cell-outline plots, also [export cell boundaries](02_qupath_preparation.md#cell-boundary-geojson). If cutoffs vary by image, see [threshold tables and refinement](03_running_workflow.md#threshold-tables-and-refinement).
 
-[Run the staged workflow](04_running_workflow.md#core-staged-workflow) to import the cells, assign regions, apply thresholds and review cell types.
+[Run the staged workflow](03_running_workflow.md#core-staged-workflow) to import the cells, assign regions, apply thresholds and review cell types.

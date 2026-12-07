@@ -90,4 +90,4 @@ qxy.save(adata)
 
 ## Shorten image names
 
-Optionally run `qxy.simple_image_names(adata)` for shorter display labels. If your metadata uses full image names, join on `Image_original`. See [image naming behaviour](11_function_reference.md#annotations-and-metadata).
+Optionally run `qxy.simple_image_names(adata)` for shorter display labels. If your metadata uses full image names, join on `Image_original`. See [image naming behaviour](10_function_reference.md#annotations-and-metadata).

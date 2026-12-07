@@ -4,7 +4,7 @@ QXYCell assigns a cell type from ordered rules in a reviewed YAML file. Use this
 
 ## Prerequisites
 
-Apply the classifier JSON values or a reviewed threshold table before writing rules. See [threshold tables and refinement](04_running_workflow.md#threshold-tables-and-refinement) for both routes and the steps for adjusting individual images.
+Apply the classifier JSON values or a reviewed threshold table before writing rules. See [threshold tables and refinement](03_running_workflow.md#threshold-tables-and-refinement) for both routes and the steps for adjusting individual images.
 
 Thresholding creates `adata.obs["<MARKER>_pos"]` columns. Cell-type rules use
 the marker portion of those names exactly, including compartment suffixes such
@@ -179,7 +179,7 @@ successful application.
 
 ## Revise and rerun
 
-After editing the YAML, rerun `qxy.celltype(adata, reviewed_yaml)` and compare counts and rule diagnostics. For earlier inputs, see [what to rerun after changes](04_running_workflow.md#what-to-rerun-after-changes).
+After editing the YAML, rerun `qxy.celltype(adata, reviewed_yaml)` and compare counts and rule diagnostics. For earlier inputs, see [what to rerun after changes](03_running_workflow.md#what-to-rerun-after-changes).
 
 ## Common problems
 
@@ -196,8 +196,8 @@ After editing the YAML, rerun `qxy.celltype(adata, reviewed_yaml)` and compare c
 ## Related documentation
 
 - Prepare and revise thresholds with
-  [Workflow guide](04_running_workflow.md#threshold-tables-and-refinement).
+  [Workflow guide](03_running_workflow.md#threshold-tables-and-refinement).
 - Follow checkpoint and rerun order in
-  [Running the staged workflow](04_running_workflow.md).
-- Create validation figures with the [plotting guide](07_plotting.md).
-- Continue to [cellular neighbourhood analysis](08_cellular_neighbourhoods.md).
+  [Running the staged workflow](03_running_workflow.md).
+- Create validation figures with the [plotting guide](06_plotting.md).
+- Continue to [cellular neighbourhood analysis](07_cellular_neighbourhoods.md).

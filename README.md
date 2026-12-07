@@ -14,12 +14,12 @@ QXYCell builds a spatial single-cell dataset in AnnData (`.h5ad`) from a multipl
 ## Quick start
 
 1. [Prepare your QuPath exports](docs/02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell). Export the **cell measurement table** (CSV or TSV) for intensities and coordinates, save the **threshold classifier JSONs** for marker cutoffs, and export the **annotation GeoJSONs** for samples, tissue regions and exclusions.
-2. [Run the staged workflow](docs/04_running_workflow.md). Import the cells, assign them to annotated regions, apply marker thresholds, then use reviewed cell-type rules and plot the assignments.
-3. [Reopen a saved analysis](docs/09_anndata_and_outputs.md#load) to continue from its checkpoint.
+2. [Run the staged workflow](docs/03_running_workflow.md). Import the cells, assign them to annotated regions, apply marker thresholds, then use reviewed cell-type rules and plot the assignments.
+3. [Reopen a saved analysis](docs/08_anndata_and_outputs.md#load) to continue from its checkpoint.
 
 ## Installation
 
-Use your usual Python editor, notebook or terminal with the `qxycell` environment. [Installation instructions](docs/04_running_workflow.md#install-locally)
+Use your usual Python editor, notebook or terminal with the `qxycell` environment. [Installation instructions](docs/03_running_workflow.md#install-locally)
 
 ## Workflow
 
@@ -27,7 +27,7 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ## Documentation
 
-[Browse the guides by task](docs/README.md) · [Python and command-line reference](docs/11_function_reference.md)
+[Browse the guides by task](docs/README.md) · [Python and command-line reference](docs/10_function_reference.md)
 
 ## Support and license
 

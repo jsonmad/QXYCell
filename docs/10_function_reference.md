@@ -1,6 +1,6 @@
 # Python and command-line reference
 
-The calls below use `import qxycell as qxy`. For all keyword arguments and defaults in your installed version, run `help(qxy.plot_spatial)` or substitute the function you are using. For the analysis sequence, see the [staged workflow](04_running_workflow.md#core-staged-workflow).
+The calls below use `import qxycell as qxy`. For all keyword arguments and defaults in your installed version, run `help(qxy.plot_spatial)` or substitute the function you are using. For the analysis sequence, see the [staged workflow](03_running_workflow.md#core-staged-workflow).
 
 ## Import and inspect
 
@@ -38,7 +38,7 @@ The calls below use `import qxycell as qxy`. For all keyword arguments and defau
 | `qxy.find_latest_celltype_yaml(celltype_dir)` | Returns the most recently modified `.yaml` or `.yml` path in the supplied directory. |
 | `qxy.celltype(adata, logic)` | Applies ordered rules and returns assignment diagnostics. `qxy.apply_celltypes` is the same function. Defaults are `celltype_column="celltype"` and `unknown_label="Unknown"`. With no `logic` argument it selects the newest YAML in the active celltype folder. |
 
-[Resolve classifier conflicts](04_running_workflow.md#threshold-tables-and-refinement) · [Interpret rule diagnostics](06_cell_typing.md#review-assignments)
+[Resolve classifier conflicts](03_running_workflow.md#threshold-tables-and-refinement) · [Interpret rule diagnostics](05_cell_typing.md#review-assignments)
 
 ## Cellular neighbourhoods
 
@@ -60,7 +60,7 @@ The calls below use `import qxycell as qxy`. For all keyword arguments and defau
 | `qxy.plot_marker_intensity_heatmap(adata)` | Category mean intensity, Z-scored across categories for each marker. `qxy.plot_marker_heatmap` is the older interface with a `values=` selector. |
 | `qxy.plot_cn_heatmap(adata)` | Neighbourhood abundance. `normalize="sample"` gives fractions per sample, `"cn"` gives sample distribution within each neighbourhood, and `"both"` produces both matrices. |
 
-Heatmaps save PDF and matrix CSV by default and also accept `save_png`, `save_svg` and `save_tiff`. Use `cluster_rows=False` or `cluster_cols=False` to retain order, `annotate=True` for values, and `row_strip=True` for category colours. Width options are `"single"` (90 mm), `"double"` (180 mm) and `"auto"` for heatmaps. For stacked bars the journal width is a minimum, with `bar_width_mm=15` per bar. [Figure formats and palettes](07_plotting.md#figure-options)
+Heatmaps save PDF and matrix CSV by default and also accept `save_png`, `save_svg` and `save_tiff`. Use `cluster_rows=False` or `cluster_cols=False` to retain order, `annotate=True` for values, and `row_strip=True` for category colours. Width options are `"single"` (90 mm), `"double"` (180 mm) and `"auto"` for heatmaps. For stacked bars the journal width is a minimum, with `bar_width_mm=15` per bar. [Figure formats and palettes](06_plotting.md#figure-options)
 
 ## Save and load
 
@@ -70,7 +70,7 @@ Heatmaps save PDF and matrix CSV by default and also accept `save_png`, `save_sv
 | `qxy.load(path_or_output_dir)` | Opens an exact H5AD or the most recent matching H5AD in a specified run folder. |
 | `qxy.load_latest(base_dir=".")` | Opens the latest discoverable timestamped run in that directory. Use `qxy.load` when choosing a specific analysis. |
 
-[AnnData fields and output files](09_anndata_and_outputs.md) · [What to rerun after changes](04_running_workflow.md#what-to-rerun-after-changes)
+[AnnData fields and output files](08_anndata_and_outputs.md) · [What to rerun after changes](03_running_workflow.md#what-to-rerun-after-changes)
 
 ## Single-call workflow
 
