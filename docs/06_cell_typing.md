@@ -14,9 +14,9 @@ as `CD3-nuc`, `CD3-mem`, or `CD3-cyto`.
 sorted(column for column in adata.obs.columns if column.endswith("_pos"))
 ```
 
-## Generate a first-pass prompt
+## Generate a first-pass LLM prompt
 
-QXYCell can create a prompt containing the available thresholded markers and
+QXYCell can create an LLM prompt containing the available thresholded markers and
 project context:
 
 ```python
