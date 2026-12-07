@@ -70,7 +70,7 @@ Heatmaps save PDF and matrix CSV by default and also accept `save_png`, `save_sv
 | `qxy.load(path_or_output_dir)` | Opens an exact H5AD or the most recent matching H5AD in a specified run folder. |
 | `qxy.load_latest(base_dir=".")` | Opens the latest discoverable timestamped run in that directory. Use `qxy.load` when choosing a specific analysis. |
 
-[AnnData fields and output files](08_anndata_and_outputs.md) · [What to rerun after changes](03_running_workflow.md#what-to-rerun-after-changes)
+[AnnData fields and output files](08_anndata_and_outputs.md) · [What to rerun after changes](11_what_to_rerun_after_changes.md)
 
 ## Single-call workflow
 

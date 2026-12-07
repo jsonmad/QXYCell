@@ -19,7 +19,7 @@ For the most recently modified timestamped run under a known directory, use `qxy
 
 <a name="what-to-rerun-after-changes"></a>
 
-If you have changed the inputs to a saved analysis, see [What to rerun after changes](03_running_workflow.md#what-to-rerun-after-changes).
+If you have changed the inputs to a saved analysis, see [What to rerun after changes](11_what_to_rerun_after_changes.md).
 
 ## Save
 

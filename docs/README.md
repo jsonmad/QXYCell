@@ -18,7 +18,7 @@
 | Write cell-type rules or understand an unexpected assignment | [Cell typing](05_cell_typing.md) |
 | Plot cell locations, outlines, marker heatmaps or proportions | [Plotting](06_plotting.md) |
 | Calculate local cell-type composition and find neighbourhood labels | [Cellular neighbourhoods](07_cellular_neighbourhoods.md) |
-| Work out what to rerun after editing exclusions, thresholds or YAML | [What to rerun after changes](03_running_workflow.md#what-to-rerun-after-changes) |
+| Work out what to rerun after editing exclusions, thresholds or YAML | [What to rerun after changes](11_what_to_rerun_after_changes.md) |
 | Find a field, output file or stage record | [AnnData structure and outputs](08_anndata_and_outputs.md) |
 
 ## Reference

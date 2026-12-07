@@ -12,4 +12,4 @@ QXYCell combines the cell measurement table (intensities and coordinates), thres
 | Cell-type rules and expert review | [Cell typing](05_cell_typing.md) |
 | Plot defaults and spatial neighbourhoods | [Plotting](06_plotting.md) · [Cellular neighbourhoods](07_cellular_neighbourhoods.md) |
 | Outputs and AnnData fields | [AnnData structure and outputs](08_anndata_and_outputs.md) |
-| Restarting after a change | [What to rerun after changes](03_running_workflow.md#what-to-rerun-after-changes) |
+| Restarting after a change | [What to rerun after changes](11_what_to_rerun_after_changes.md) |
