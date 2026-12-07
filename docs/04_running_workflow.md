@@ -15,13 +15,11 @@ python -c "import qxycell; print('QXYCell import OK')"
 qxycell --help
 ```
 
-Run the workflow in your usual Python editor, notebook or terminal. In an editor, select the `qxycell` interpreter. In a notebook, select a kernel that uses that environment. To run a script from the activated terminal, use `python your_script.py`.
-
 To update your local installation later, run `git pull` and `conda env update -f environment.yml --prune` from the repository folder.
 
 ## Core staged workflow
 
-Run the code blocks in order in the same Python session.
+Run the stages below in the `qxycell` environment.
 
 **Import the measurements.** One measurement table can contain cells from several images. Set `project_dir` to the QuPath project folder. QXYCell searches that folder and its subfolders for measurement tables. Set `output_dir` to a new folder outside the project for each independent run.
 
@@ -95,11 +93,9 @@ For a full rebuild, use a fresh output folder so earlier reports and figures rem
 
 ## Optional Marimo notebook
 
-If you prefer Marimo, open a terminal in your analysis folder and start a notebook with these commands.
+To use Marimo, launch it from your analysis folder.
 
 ```shell
 conda activate qxycell
 marimo edit qxycell_workflow.py
 ```
-
-Run each Python block in its own notebook cell. Save the notebook and use the same command to reopen it later. Press **Ctrl+C** in the terminal to stop Marimo. If the `marimo` command is unavailable, use `python -m marimo edit qxycell_workflow.py` from the activated environment.
