@@ -35,10 +35,10 @@ adata = qxy.import_cells(project_dir, output_dir=output_dir)
 
 <a name="explicit-pixel-size"></a>
 
-**Assign cells to annotated regions.** QXYCell uses each cell’s centroid to identify which sample, tissue-region and exclusion polygons contain it. Supply the square-pixel size verified in QuPath. The same call also imports cell outlines if you exported a separate cell-boundary GeoJSON. Check [sample assignments](02_qupath_preparation.md#multiple-samples-in-one-image) and [tissue-region and exclusion labels](02_qupath_preparation.md#tissue-regions-and-exclusions).
+**Assign cells to annotated regions.** QXYCell uses cell centroids to assign sample, tissue and exclusion labels.
 
 ```python
-qxy.add_annotations(adata, pixel_size_um=0.28)  # replace with your calibration
+qxy.add_annotations(adata, pixel_size_um=0.28)  # use your QuPath pixel size in µm
 # Optional for exclusion regions named with "ignore"
 # qxy.remove_cells(adata, remove_cells="ignore")
 ```
