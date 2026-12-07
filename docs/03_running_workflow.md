@@ -92,7 +92,9 @@ qxy.plot_spatial(adata, category_col="celltype", show=True)
 
 Cell typing updates the H5AD. The spatial plot writes a PNG under `plots/spatial_celltypes/`. Find the [checkpoint and exported tables](08_anndata_and_outputs.md#active-output-folder). Look up additional analyses in the [documentation index](README.md#analysis-tasks).
 
-## Threshold tables and refinement
+<a name="threshold-tables-and-refinement"></a>
+
+### 5. Threshold tables and refinement
 
 To adjust classifier cutoffs, copy `thresholds/classifier_thresholds.tsv` from the run folder before editing. Each classifier run replaces that file. For a blank table or competing classifiers, use `qxy.generate_threshold_table(project_dir, output_dir=output_dir)`.
 
