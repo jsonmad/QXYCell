@@ -26,7 +26,7 @@ For batch analysis, the channel name for each marker must match exactly across a
 
 ### 2. Create annotations
 
-#### Multiple samples in one image
+#### a) Multiple samples in one image
 
 All specimens in the same image share the QuPath `Image` value. QXYCell assigns each cell the `Sample` label of the polygon containing its centroid.
 
@@ -44,7 +44,7 @@ For specimen metadata, use one row per specimen and join on `Sample` using the f
 
 <a name="annotation-behavior"></a>
 
-#### Tissue regions and exclusions
+#### b) Tissue regions and exclusions
 
 Give tissue regions labels such as `Tumour` or `Stroma`. A cell inside both `Sample_A` and `Tumour` keeps its sample ID and receives `True` in `adata.obs["annotation__Tumour"]`. Regions with different labels can overlap. Multiple polygons with the same region label produce one boolean membership flag per cell.
 
