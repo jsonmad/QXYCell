@@ -81,10 +81,6 @@ For a full rebuild, use a fresh output folder so earlier reports and figures rem
 | Cell-type YAML | Run `qxy.celltype(adata, reviewed_yaml)`. | Check assignment counts and rule diagnostics. Recalculate neighbourhoods or figures that depend on those labels. |
 | Plot layout, palette or format | Rerun the plotting call. | The call writes new figure files. |
 
-## Optional single-call workflow
-
-For a run with inputs already reviewed, see [`qxy.workflow` and its defaults](11_function_reference.md#single-call-workflow).
-
 ## Optional Marimo notebook
 
 If you prefer Marimo, open a terminal in your analysis folder and start a notebook with these commands.
