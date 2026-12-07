@@ -40,7 +40,7 @@ adata = qxy.import_cells(project_dir, output_dir=output_dir)
 ```python
 qxy.add_annotations(adata, pixel_size_um=0.28)  # use your QuPath pixel size in µm
 # Optional for exclusion regions named with "ignore"
-# qxy.remove_cells(adata, remove_cells="ignore")
+qxy.remove_cells(adata, remove_cells="ignore")
 ```
 
 **Choose the final threshold source.** Run the call for the source you reviewed. Each produces per-marker positivity columns such as `CD3_pos`.
