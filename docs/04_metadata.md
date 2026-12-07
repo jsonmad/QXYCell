@@ -11,13 +11,13 @@ Use a CSV or TSV with one row per sample and one column containing the sample
 identifier. The remaining columns contain values to add to `adata.obs`.
 
 ```text
-sample    group      timepoint    batch
-Sample_A  control    baseline     1
-Sample_B  treated    day_7        1
-Sample_C  treated    day_14       2
+sample	image	group	timepoint	batch
+Sample_A	slide01.ome.tif	control	baseline	1
+Sample_B	slide01.ome.tif	treated	day_7	1
+Sample_C	slide02.ome.tif	treated	day_14	2
 ```
 
-Each identifier must be unique. Matching is case-sensitive after surrounding
+The matching column must contain unique values. Matching is case-sensitive after surrounding
 whitespace is removed. Choose an AnnData identifier column whose values refer
 to the same units as the metadata rows:
 
@@ -54,7 +54,7 @@ The imported values are broadcast to every cell with the matching sample
 identifier:
 
 ```python
-adata.obs[["Sample", "group", "timepoint", "batch"]].head()
+adata.obs[["Sample", "image", "group", "timepoint", "batch"]].head()
 ```
 
 Use `columns=["group", "timepoint"]` to select fields or `prefix="clinical_"` to avoid a name collision. Existing fields require explicit `overwrite=True` to replace them.
