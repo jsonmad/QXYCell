@@ -30,7 +30,9 @@ marimo edit qxycell_workflow.py
 
 Run the stages below in the `qxycell` environment.
 
-**Import the measurements.** One measurement table can contain cells from several images. Set `project_dir` to the QuPath project folder. QXYCell searches that folder and its subfolders for measurement tables. Set `output_dir` to a new folder outside the project for each independent run.
+### 1. Import cell measurements
+
+One measurement table can contain cells from several images. Set `project_dir` to the QuPath project folder. QXYCell searches that folder and its subfolders for measurement tables. Set `output_dir` to a new folder outside the project for each independent run.
 
 The import saves the initial H5AD checkpoint with one row per cell, its centroid coordinates and its marker intensities.
 
@@ -44,15 +46,23 @@ adata = qxy.import_cells(project_dir, output_dir=output_dir)
 
 <a name="explicit-pixel-size"></a>
 
-**Assign cells to annotated regions.** QXYCell uses cell centroids to assign sample, tissue and exclusion labels.
+### 2. Assign cells to annotated regions
+
+QXYCell uses cell centroids to assign sample, tissue and exclusion labels.
 
 ```python
 qxy.add_annotations(adata, pixel_size_um=0.28)  # use your QuPath pixel size in µm
-# Optional for exclusion regions named with "ignore"
+```
+
+**Optional:** Remove cells in exclusion regions labelled with `ignore`.
+
+```python
 qxy.remove_cells(adata, remove_cells="ignore")
 ```
 
-**Choose the final threshold source.** Run the call for the source you reviewed. Each produces per-marker positivity columns such as `CD3_pos`.
+### 3. Apply marker thresholds
+
+Run the call for the source you reviewed. Each produces per-marker positivity columns such as `CD3_pos`.
 
 | Source | Call |
 |---|---|
@@ -67,7 +77,9 @@ print(adata.obs.filter(regex="_pos$").mean())
 
 To adjust cutoffs, see [Threshold tables and refinement](#threshold-tables-and-refinement).
 
-**Apply reviewed cell-type rules.** If you need to draft rules, `qxy.celltype_prompt(adata, context="your tissue and expected populations")` writes a prompt to `celltype/current_prompt.txt`. Have a domain expert check the YAML for marker names, exclusions and rule order before applying it. [Cell typing and diagnostics](05_cell_typing.md)
+### 4. Apply cell-type rules and review assignments
+
+If you need to draft rules, `qxy.celltype_prompt(adata, context="your tissue and expected populations")` writes a prompt to `celltype/current_prompt.txt`. Have a domain expert check the YAML for marker names, exclusions and rule order before applying it. [Cell typing and diagnostics](05_cell_typing.md)
 
 ```python
 summary = qxy.celltype(adata, "/path/to/celltype_logic.yaml")
