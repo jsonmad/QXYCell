@@ -23,6 +23,8 @@ The calls below use `import qxycell as qxy`. For all keyword arguments and defau
 | `qxy.simple_image_names(adata)` | Shortens `Image`, keeps `Image_original` and returns the name mapping. Set `save=True` to write to the known H5AD. |
 | `qxy.add_metadata(adata, metadata, sample_col="Image")` | Joins a table to cells and returns match diagnostics. Use `metadata_sample_col=` for a differently named source key, `columns=` to select fields, and `prefix=` or `overwrite=` for naming conflicts. |
 
+`simple_image_names` keeps the text after the last underscore and strips a trailing `.ome.tiff`. It uses the preserved `Image_original` on later calls, leaves missing names missing and gives colliding names numeric suffixes in first-appearance order. Keep `Image_original` for annotation and classifier matching. By default the edit stays in memory. With `save=True`, the whole current object is written to its known H5AD path. The CSV exports are unchanged.
+
 ## Thresholds and cell types
 
 | Call | Result |
@@ -36,7 +38,7 @@ The calls below use `import qxycell as qxy`. For all keyword arguments and defau
 | `qxy.find_latest_celltype_yaml(celltype_dir)` | Returns the most recently modified `.yaml` or `.yml` path in the supplied directory. |
 | `qxy.celltype(adata, logic)` | Applies ordered rules and returns assignment diagnostics. `qxy.apply_celltypes` is the same function. Defaults are `celltype_column="celltype"` and `unknown_label="Unknown"`. With no `logic` argument it selects the newest YAML in the active celltype folder. |
 
-[Resolve classifier conflicts](02_qupath_preparation.md#threshold-tables-and-refinement) · [Interpret rule diagnostics](06_cell_typing.md#review-assignments)
+[Resolve classifier conflicts](04_running_workflow.md#threshold-tables-and-refinement) · [Interpret rule diagnostics](06_cell_typing.md#review-assignments)
 
 ## Cellular neighbourhoods
 
@@ -58,7 +60,7 @@ The calls below use `import qxycell as qxy`. For all keyword arguments and defau
 | `qxy.plot_marker_intensity_heatmap(adata)` | Category mean intensity, Z-scored across categories for each marker. `qxy.plot_marker_heatmap` is the older interface with a `values=` selector. |
 | `qxy.plot_cn_heatmap(adata)` | Neighbourhood abundance. `normalize="sample"` gives fractions per sample, `"cn"` gives sample distribution within each neighbourhood, and `"both"` produces both matrices. |
 
-Heatmaps save PDF and matrix CSV by default and also accept `save_png`, `save_svg` and `save_tiff`. Use `cluster_rows=False` or `cluster_cols=False` to retain order, `annotate=True` for values, and `row_strip=True` for category colours. Width options are `"single"` (90 mm), `"double"` (180 mm) and `"auto"` for heatmaps. For stacked bars the journal width is a minimum, with `bar_width_mm=15` per bar. [Figure formats and palettes](07_plotting.md#figure-formats)
+Heatmaps save PDF and matrix CSV by default and also accept `save_png`, `save_svg` and `save_tiff`. Use `cluster_rows=False` or `cluster_cols=False` to retain order, `annotate=True` for values, and `row_strip=True` for category colours. Width options are `"single"` (90 mm), `"double"` (180 mm) and `"auto"` for heatmaps. For stacked bars the journal width is a minimum, with `bar_width_mm=15` per bar. [Figure formats and palettes](07_plotting.md#figure-options)
 
 ## Save and load
 

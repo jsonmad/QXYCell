@@ -14,7 +14,7 @@ Prepare these three QuPath exports in the project folder. Each answers a differe
 
 **Minimum for the initial cell import.** `qxy.import_cells` can create the base AnnData object from the measurement table alone. Include `Image`, `Object ID`, `Centroid X µm`, `Centroid Y µm` and at least one marker intensity column with `mean` or `median` in its name. The annotation and thresholding stages then add region membership and marker positivity.
 
-If you maintain cutoffs per image, a [reviewed threshold table](#threshold-tables-and-refinement) can supply the cutoffs in place of classifier JSONs. For cell-outline plots, export a separate [cell-boundary GeoJSON](#cell-boundary-geojson) in addition to the annotations.
+If you maintain cutoffs per image, a [reviewed threshold table](04_running_workflow.md#threshold-tables-and-refinement) can supply the cutoffs in place of classifier JSONs. For cell-outline plots, export a separate [cell-boundary GeoJSON](#cell-boundary-geojson) in addition to the annotations.
 
 ## Standard route
 
@@ -122,11 +122,11 @@ During the [staged workflow](04_running_workflow.md#core-staged-workflow), impor
 3. Set the cutoff and the classes below and above it. Use live preview to check the classification across representative images and tissue regions.
 4. Save the classifier under a unique marker name in the project, for example `CD3.json`. Repeat for each marker you want to threshold.
 
-QXYCell reads simple single-measurement classifiers. It reports composite or malformed classifiers during checking. To adjust a cutoff for individual images, follow [Threshold tables and refinement](#threshold-tables-and-refinement).
+QXYCell reads simple single-measurement classifiers. It reports composite or malformed classifiers during checking. To adjust a cutoff for individual images, follow [Threshold tables and refinement](04_running_workflow.md#threshold-tables-and-refinement).
 
 <a name="calibration-annotations-and-thresholds"></a>
 
-## Calibration and thresholds
+## Calibration
 
 ### Pixel calibration
 
@@ -139,19 +139,6 @@ qxy.add_annotations(adata, pixel_size_um=0.325)
 ```
 
 Do not average unequal pixel dimensions.
-
-### Threshold tables and refinement
-
-A cell is positive when its measured intensity is greater than or equal to the cutoff. Choose the final source for the positivity calls.
-
-| Starting point | Action |
-|---|---|
-| Reviewed QuPath classifiers | Run `qxy.threshold_from_classifiers(adata)`. It writes the applied values to `thresholds/classifier_thresholds.tsv` in the run folder. |
-| Classifier values that need adjustment | **Copy** that TSV to a new filename before editing. Each classifier run replaces the generated file. Apply the reviewed copy with `qxy.threshold_from_table(adata, reviewed_file)`. |
-| A blank table or competing classifiers | Run `qxy.generate_threshold_table(project_dir, output_dir=output_dir)`. It returns a timestamped TSV. Review each marker and enter a numeric value for each image, then apply that file with `qxy.threshold_from_table`. |
-| An existing reviewed CSV or TSV | Pass its path directly to `qxy.threshold_from_table`. Per-image headers match the QuPath image names. When `Image` has been shortened, the default matching uses `Image_original`. |
-
-Different thresholds for the same measurement and image scope are a classifier conflict. The check report lists the candidates in `tables/classifier_conflicts.csv`. A generated table preserves the candidate names, sources and thresholds and leaves the affected image values blank. Direct classifier thresholding rejects the conflict. Fill all image values on a conflict-marked row before applying the reviewed table. Measurement import can proceed while thresholds are under review.
 
 <a name="optional-assets"></a>
 
@@ -212,17 +199,6 @@ the exported inputs above must remain inside it.
 | Annotations are found but not assigned | Match each GeoJSON filename stem to `Image`. |
 | Saving annotations fails at `sample_assignment/conflict_examples` | Check for cells inside overlapping regions with different sample labels. Correct the boundaries in QuPath, export again and rebuild from measurements in a fresh output folder. |
 | Cell polygons are missing | Export cell objects rather than annotations and preserve the matching Object IDs. |
-
-## Final checklist
-
-- [ ] Intended image series and channels verified. For batch analysis, channel names match exactly across images.
-- [ ] Segmentation reviewed across representative regions.
-- [ ] Measurement export contains every required column and, for TMA, `TMA Core`.
-- [ ] Threshold classifier JSONs contain the reviewed cutoff for each marker. If using the table route, check the reviewed cutoffs for each image.
-- [ ] Annotation GeoJSONs contain the intended samples, regions and exclusions. Each filename matches its image stem.
-- [ ] Cell GeoJSON is named `<image-stem>-cells.geojson` and retains the
-  measurement-export Object IDs, when used.
-- [ ] Check the annotation overlay against the cell centroids after import.
 
 ## Official references
 

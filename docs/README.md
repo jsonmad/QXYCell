@@ -13,7 +13,7 @@
 | I want to… | Guide |
 |---|---|
 | Identify several biopsies or specimens in one QuPath image | [Multiple samples in one image](02_qupath_preparation.md#multiple-samples-in-one-image) |
-| Change a marker cutoff for one image or resolve competing classifiers | [Threshold tables and refinement](02_qupath_preparation.md#threshold-tables-and-refinement) |
+| Change a marker cutoff for one image or resolve competing classifiers | [Threshold tables and refinement](04_running_workflow.md#threshold-tables-and-refinement) |
 | Attach project metadata to images, samples or TMA cores | [Sample metadata](05_metadata.md#prepare-the-metadata-table) |
 | Write cell-type rules or understand an unexpected assignment | [Cell typing](06_cell_typing.md) |
 | Plot cell locations, outlines, marker heatmaps or proportions | [Plotting](07_plotting.md) |
@@ -23,4 +23,4 @@
 
 ## Reference
 
-[Python functions and CLI commands](11_function_reference.md) · [Examples of inspecting results](12_function_examples.md)
+[Python functions and CLI commands](11_function_reference.md)

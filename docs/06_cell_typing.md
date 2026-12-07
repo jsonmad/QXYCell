@@ -4,7 +4,7 @@ QXYCell assigns a cell type from ordered rules in a reviewed YAML file. Use this
 
 ## Prerequisites
 
-Apply the classifier JSON values or a reviewed threshold table before writing rules. See [threshold tables and refinement](02_qupath_preparation.md#threshold-tables-and-refinement) for both routes and the steps for adjusting individual images.
+Apply the classifier JSON values or a reviewed threshold table before writing rules. See [threshold tables and refinement](04_running_workflow.md#threshold-tables-and-refinement) for both routes and the steps for adjusting individual images.
 
 Thresholding creates `adata.obs["<MARKER>_pos"]` columns. Cell-type rules use
 the marker portion of those names exactly, including compartment suffixes such
@@ -134,7 +134,7 @@ summary["missing_references"]
 summary["multi_rule_match_count"]
 ```
 
-The rule-summary TSV reports raw matches, assigned cells, cells blocked by
+An empty `zero_assigned_rules` list means every rule assigned at least one cell. The rule-summary TSV reports raw matches, assigned cells, cells blocked by
 earlier rules, overlap with other rules, and missing references for every
 rule. Rules with raw matches but no assignments were completely captured by
 earlier rules and usually need their order or definitions reviewed.
@@ -196,7 +196,7 @@ After editing the YAML, rerun `qxy.celltype(adata, reviewed_yaml)` and compare c
 ## Related documentation
 
 - Prepare and revise thresholds with
-  [QuPath preparation](02_qupath_preparation.md#threshold-tables-and-refinement).
+  [Workflow guide](04_running_workflow.md#threshold-tables-and-refinement).
 - Follow checkpoint and rerun order in
   [Running the staged workflow](04_running_workflow.md).
 - Create validation figures with the [plotting guide](07_plotting.md).

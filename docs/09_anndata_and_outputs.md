@@ -8,7 +8,8 @@ The H5AD is the saved analysis. It contains cell measurements, coordinates, labe
 import qxycell as qxy
 
 adata = qxy.load("/path/to/analysis/run_1")  # or pass the exact .h5ad path
-print(adata.shape)
+print(adata.shape)  # cells × measurements
+print(adata.var_names.tolist())
 print(adata.uns["qxycell"]["h5ad_path"])
 ```
 

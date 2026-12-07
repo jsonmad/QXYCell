@@ -106,6 +106,7 @@ cluster:
 
 ```python
 label_table = qxy.cn_name(adata_cn)
+print(adata_cn.uns["cn"]["label_map"])
 ```
 
 The naming rules are applied in order:
@@ -150,20 +151,7 @@ qxy.plot_spatial(
 )
 ```
 
-The complete `adata` object can provide a grey underlay when neighbourhoods
-were calculated on a filtered copy. Compare neighbourhood frequencies across
-samples or groups:
-
-```python
-qxy.plot_stacked_bar(adata_cn, category_col="cn")
-qxy.plot_stacked_bar(
-    adata_cn,
-    category_col="cn",
-    group_col="group",
-)
-```
-
-For neighbourhood fractions within a sample, use `qxy.plot_cn_heatmap(adata_cn)`. For the sample distribution within each neighbourhood, use `normalize="cn"`. See [neighbourhood heatmaps](07_plotting.md#cellular-neighbourhood-heatmaps) for grouping and display options.
+The full dataset supplies the grey background when plotting a filtered copy. For sample comparisons, see [neighbourhood heatmaps](07_plotting.md#cellular-neighbourhood-heatmaps).
 
 Neighbourhood classes are descriptive summaries of local composition. Review
 their spatial distribution, dominant cell types, sample balance, and stability
@@ -171,20 +159,7 @@ across reasonable `k` and `n_cn` choices before biological interpretation.
 
 ## Outputs and saving
 
-Neighbourhood analysis adds:
-
-- `adata.obsm["cn_profile"]` with local cell-type fractions;
-- `adata.obs["cn"]` with cluster IDs or descriptive labels; and
-- `adata.uns["cn"]` with parameters, cell types, and the label map.
-
-`qxy.cn_name()` also writes:
-
-```text
-cn/cn_labels.csv
-```
-
-Plotting functions write their figures and matrices under `plots/`. Save the
-AnnData object after reviewing the analysis:
+Save the reviewed neighbourhoods. See [AnnData and outputs](09_anndata_and_outputs.md) for the stored fields and exported files.
 
 ```python
 qxy.save(adata_cn)
