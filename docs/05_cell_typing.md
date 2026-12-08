@@ -1,10 +1,10 @@
 # Cell typing
 
-QXYCell assigns a cell type from ordered rules in a reviewed YAML file. Use this guide to write rules, check which cells they capture, and investigate unexpected assignments.
+1. **Set a cutoff for each marker.** In QuPath, select the marker’s mean or median intensity measurement in a single-measurement classifier. Adjust the cutoff while previewing positive and negative cells across representative tissue regions, then save the classifier as a JSON file. [QuPath classifier setup](02_qupath_preparation.md#threshold-classifiers)
+2. **Apply the cutoffs to the cell measurements.** QXYCell reads the classifier JSONs or a reviewed threshold table, which can specify different cutoffs by image. For each marker, cells at or above the cutoff are positive and cells below it are negative. [Apply marker thresholds](03_running_workflow.md#3-apply-marker-thresholds)
+3. **Assign cell types from marker combinations.** QXYCell checks each cell against the rules in the reviewed YAML file, in order. For example, a rule can label a cell `CD8_T_cell` if it is CD3-positive, CD8-positive and CD4-negative. The first matching rule assigns the label. Cells that match none receive `Unknown` by default.
 
 ## Prerequisites
-
-Apply the classifier JSON values or a reviewed threshold table before writing rules. See [threshold tables and refinement](03_running_workflow.md#threshold-tables-and-refinement) for both routes and the steps for adjusting individual images.
 
 Thresholding creates `adata.obs["<MARKER>_pos"]` columns. Cell-type rules use
 the marker portion of those names exactly, including compartment suffixes such
