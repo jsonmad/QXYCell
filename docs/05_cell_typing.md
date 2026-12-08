@@ -1,8 +1,9 @@
 # Cell typing
 
-1. **Set a cutoff for each marker.** In QuPath, select the marker’s mean or median intensity measurement in a single-measurement classifier. Adjust the cutoff while previewing positive and negative cells across representative tissue regions, then save the classifier as a JSON file. [QuPath classifier setup](02_qupath_preparation.md#threshold-classifiers)
-2. **Apply the cutoffs to the cell measurements.** QXYCell reads the classifier JSONs or a reviewed threshold table, which can specify different cutoffs by image. For each marker, cells at or above the cutoff are positive and cells below it are negative. [Apply marker thresholds](03_running_workflow.md#3-apply-marker-thresholds)
-3. **Assign cell types from marker combinations.** QXYCell checks each cell against the rules in the reviewed YAML file, in order. For example, a rule can label a cell `CD8_T_cell` if it is CD3-positive, CD8-positive and CD4-negative. The first matching rule assigns the label. Cells that match none receive `Unknown` by default.
+This guide assumes you have exported the cell measurement table, threshold classifier JSONs and annotation GeoJSONs from QuPath. Each classifier contains the intensity cutoff you reviewed for its marker.
+
+1. **Apply the marker thresholds.** QXYCell compares each cell’s measured intensity with the cutoff in the classifier JSON or a reviewed threshold table. A value at or above the cutoff is positive. A value below it is negative. [Apply marker thresholds](03_running_workflow.md#3-apply-marker-thresholds)
+2. **Assign cell types.** QXYCell uses those positive and negative calls to evaluate the rules in your reviewed YAML file from top to bottom. For example, a rule can assign `CD8_T_cell` to a CD3-positive, CD8-positive, CD4-negative cell. The first matching rule assigns the label. Cells that match none receive `Unknown` by default.
 
 ## Prerequisites
 
