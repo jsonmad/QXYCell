@@ -27,7 +27,19 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ## Documentation
 
-[Browse the guides by task](docs/README.md) · [Python and command-line reference](docs/10_function_reference.md)
+[Browse the guides by task](docs/README.md)
+
+1. [QuPath quick start for QXYCell](docs/01_qupath_quick_start.md)
+2. [Prepare QuPath data for QXYCell](docs/02_qupath_preparation.md)
+3. [Running the staged QXYCell workflow](docs/03_running_workflow.md)
+4. [Sample metadata](docs/04_metadata.md)
+5. [Cell typing](docs/05_cell_typing.md)
+6. [Plotting](docs/06_plotting.md)
+7. [Cellular neighbourhoods](docs/07_cellular_neighbourhoods.md)
+8. [AnnData structure and outputs](docs/08_anndata_and_outputs.md)
+9. [QXYCell overview](docs/09_overview.md)
+10. [Python and command-line reference](docs/10_function_reference.md)
+11. [What to rerun after changes](docs/11_what_to_rerun_after_changes.md)
 
 ## Support and license
 
