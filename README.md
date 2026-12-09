@@ -13,8 +13,8 @@ QXYCell builds a spatial single-cell dataset in AnnData (`.h5ad`) from a multipl
 
 ## Quick start
 
-1. [Prepare your QuPath exports](docs/02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell). Export the **cell measurement table** (CSV or TSV) for intensities and coordinates, save the **threshold classifier JSONs** for marker cutoffs, and export the **annotation GeoJSONs** for samples, tissue regions and exclusions.
-2. [Run the staged workflow](docs/03_running_workflow.md). Import the cells, assign them to annotated regions, apply marker thresholds, then use reviewed cell-type rules and plot the assignments.
+1. [Prepare your QuPath exports](docs/02_qupath_preparation.md#how-to-prepare-qupath-exports-for-qxycell). Export the **cell measurement table** (CSV or TSV) for cell features and coordinates, save the **threshold classifier JSONs** for marker cutoffs, and export the **annotation GeoJSONs** for cell boundries, samples regions, tissue regions, and/or exclusions regions.
+2. [Run the staged workflow](docs/03_running_workflow.md). Import the cell tables, assign them to annotated regions, apply marker thresholds, then use reviewed cell-type logic rules and spatially plot the cell type assignments.
 3. [Reopen a saved analysis](docs/08_anndata_and_outputs.md#load) to continue from its checkpoint.
 
 ## Installation
