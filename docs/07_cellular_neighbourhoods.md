@@ -153,6 +153,16 @@ qxy.plot_spatial(
 
 The full dataset supplies the grey background when plotting a filtered copy. For sample comparisons, see [neighbourhood heatmaps](06_plotting.md#cellular-neighbourhood-heatmaps).
 
+![Spatial maps of five neighbourhood clusters in three samples labelled F, G and H](assets/example-cn-spatial.png)
+
+In this example, 12-neighbour profiles were built separately for each of three
+whole samples and clustered into five neighbourhoods. The maps show the three
+samples at the same physical scale, with equal X:Y scaling.
+Their sample labels are aliases, and N0–N4 are cluster IDs specific to this
+run. All cell types, including `Cell` and `Unknown`, contributed to the
+profiles. The [neighbourhood heatmap](06_plotting.md#cellular-neighbourhood-heatmaps)
+shows the distribution across the same three samples.
+
 Neighbourhood classes are descriptive summaries of local composition. Review
 their spatial distribution, dominant cell types, sample balance, and stability
 across reasonable `k` and `n_cn` choices before biological interpretation.

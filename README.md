@@ -25,6 +25,15 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ![Workflow from multiplex imaging through QuPath to AnnData and spatial analysis](docs/assets/qxycell_workflow.png)
 
+## Example output
+
+![Spatial maps of selected T-cell phenotypes in two samples labelled A and B](docs/assets/example-spatial-celltypes.png)
+
+Selected T-cell phenotypes are shown over the all-cell background in two
+whole samples from the same slide. The maps use the same physical scale and
+preserve spatial aspect ratios. Sample labels have been replaced with aliases.
+See more [example plots and explanations](docs/06_plotting.md).
+
 ## Documentation
 
 [Browse the guides by task](docs/README.md)
