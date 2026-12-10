@@ -9,15 +9,20 @@
 
 Figures are written under the active run’s `plots/` folder.
 
-The cell-type examples below use five whole samples from a real multiplex
-imaging analysis. Samples A and B share one slide; C and D share another. The
-neighbourhood examples use three additional whole samples labelled F, G and H.
+The stacked-bar and marker heatmap examples below use five whole samples from
+a real multiplex imaging analysis. Samples A and B share one slide; C and D
+share another. The cell-type spatial maps and neighbourhood examples use three
+additional whole samples labelled F, G and H.
 The study annotated one sample per slide and assigned other cells on that
 slide to the paired sample. Cells flagged for exclusion were removed. Sample
 and image labels have been replaced with aliases, which are consistent across
-the figures. The spatial maps retain real tissue geometry; replacing labels
-does not guarantee that samples cannot be re-identified. The plots illustrate
-QXYCell output; they do not independently validate the cell-type assignments.
+the figures. The cell-type plots share a palette adapted from [Sanzo Wada's
+combination #287](https://wadacolors.com/combinations/287/) and expanded to
+seven categories; neighbourhood clusters use their own colours. The spatial
+maps retain real tissue geometry;
+replacing labels does not guarantee that samples cannot be re-identified.
+The plots illustrate QXYCell output; they do not independently validate the
+cell-type assignments.
 
 ## Spatial plots
 
@@ -27,14 +32,14 @@ qxy.plot_spatial(adata)
 
 The default groups cells by `Sample` when available and otherwise by `Image`. Set `sample_col="Image"` for one panel per image or `category_col="cn"` to colour by neighbourhood. Unknown and negative cells appear in the grey background.
 
-![Cell-centroid maps for Sample A and Sample B with selected T-cell phenotypes coloured over a grey all-cell background](assets/example-spatial-celltypes.png)
+![Cell-centroid maps for Samples F, G and H with selected T-cell phenotypes coloured over a grey all-cell background](assets/example-spatial-celltypes.png)
 
-These maps show selected T-cell phenotypes across the whole of Samples A and
-B from the same slide. Grey dots show all retained cells; the scale bars are
-1 mm. Both panels use the same spatial extent and equal X:Y scaling, so the
-samples retain their aspect ratios and relative sizes. The example uses
-`celltypes` to select coloured categories and `combined=True` to place both
-samples in one figure.
+These maps show selected T-cell phenotypes across the whole of Samples F, G
+and H, the same samples shown in the [neighbourhood spatial maps](07_cellular_neighbourhoods.md#review-and-plot-neighbourhoods).
+Grey dots show all retained cells; the scale bars are 1 mm. All three panels
+use the same spatial extent and equal X:Y scaling, so the samples retain their
+aspect ratios and relative sizes. The example uses `celltypes` to select
+coloured categories and `combined=True` to place the samples in one figure.
 
 ## Cell boundaries
 
@@ -125,7 +130,7 @@ legacy `plot_marker_heatmap(values=...)` entry point remains for older code.
 
 The first example shows the fraction positive from 0 to 1. The second shows
 Z-scored mean nuclear median intensities, calculated across the cell-type
-rows for each marker. Both use the retained cells from all five samples, and
+rows for each marker. Both use the retained cells from all five samples A–E, and
 their row strips share the cell-type colours used above.
 
 ## Cellular-neighbourhood heatmaps
