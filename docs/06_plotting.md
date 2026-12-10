@@ -16,9 +16,10 @@ additional whole samples labelled F, G and H.
 The study annotated one sample per slide and assigned other cells on that
 slide to the paired sample. Cells flagged for exclusion were removed. Sample
 and image labels have been replaced with aliases, which are consistent across
-the figures. The cell-type plots share a palette selected from [Sanzo Wada's
-Dictionary of Color Combinations](https://wadacolors.com/colors/); neighbourhood
-clusters use their own colours. The spatial maps retain real tissue geometry;
+the figures. The cell-type plots share a palette adapted from [Sanzo Wada's
+combination #287](https://wadacolors.com/combinations/287/) and expanded to
+seven categories; neighbourhood clusters use their own colours. The spatial
+maps retain real tissue geometry;
 replacing labels does not guarantee that samples cannot be re-identified.
 The plots illustrate QXYCell output; they do not independently validate the
 cell-type assignments.
