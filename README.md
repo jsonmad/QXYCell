@@ -27,7 +27,23 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ## Example output
 
-These examples use whole samples from a multiplex imaging analysis. Sample
+### AnnData object
+
+QXYCell saves the analysis as `h5ad/qxycell.h5ad` in the run folder. Each row
+represents one cell and each column in `adata.X` holds a marker measurement.
+The object also stores cell coordinates and, after the corresponding stages,
+cell types and cellular neighbourhood assignments.
+
+```python
+import qxycell as qxy
+
+adata = qxy.load("/path/to/run_folder/h5ad/qxycell.h5ad")
+print(adata)  # Shows the dataset dimensions and available fields
+```
+
+[Explore the AnnData structure and outputs](docs/08_anndata_and_outputs.md#anndata-layout).
+
+The plots below use whole samples from a multiplex imaging analysis. Sample
 and image labels use aliases. The spatial maps show Samples F, G and H at the
 same physical scale, preserving their aspect ratios.
 
@@ -77,17 +93,16 @@ Each column shows the fraction of cells in each neighbourhood for a sample.
 
 [Browse the guides by task](docs/README.md)
 
-1. [QuPath quick start for QXYCell](docs/01_qupath_quick_start.md)
-2. [Prepare QuPath data for QXYCell](docs/02_qupath_preparation.md)
-3. [Running the staged QXYCell workflow](docs/03_running_workflow.md)
-4. [Sample metadata](docs/04_metadata.md)
-5. [Cell typing](docs/05_cell_typing.md)
-6. [Plotting](docs/06_plotting.md)
-7. [Cellular neighbourhoods](docs/07_cellular_neighbourhoods.md)
-8. [AnnData structure and outputs](docs/08_anndata_and_outputs.md)
-9. [QXYCell overview](docs/09_overview.md)
-10. [Python and command-line reference](docs/10_function_reference.md)
-11. [What to rerun after changes](docs/11_what_to_rerun_after_changes.md)
+1. [Prepare QuPath data for QXYCell](docs/02_qupath_preparation.md)
+2. [Running the staged QXYCell workflow](docs/03_running_workflow.md)
+3. [Sample metadata](docs/04_metadata.md)
+4. [Cell typing](docs/05_cell_typing.md)
+5. [Plotting](docs/06_plotting.md)
+6. [Cellular neighbourhoods](docs/07_cellular_neighbourhoods.md)
+7. [AnnData structure and outputs](docs/08_anndata_and_outputs.md)
+8. [QXYCell overview](docs/09_overview.md)
+9. [Python and command-line reference](docs/10_function_reference.md)
+10. [What to rerun after changes](docs/11_what_to_rerun_after_changes.md)
 
 ## Support and license
 

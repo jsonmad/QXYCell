@@ -2,7 +2,11 @@
 
 **Applies to:** QuPath 0.7.0 and QXYCell 0.1
 
-## How to prepare QuPath exports for QXYCell
+<a name="1-export-from-qupath"></a>
+<a name="checklist"></a>
+<a name="how-to-prepare-qupath-exports-for-qxycell"></a>
+
+## Quick start: QuPath export checklist
 
 Prepare these three QuPath exports in the project folder. Each answers a different question about the same cells.
 
@@ -16,6 +20,8 @@ Prepare these three QuPath exports in the project folder. Each answers a differe
 
 If you maintain cutoffs per image, a [reviewed threshold table](03_running_workflow.md#threshold-tables-and-refinement) can supply the cutoffs in place of classifier JSONs. For cell-outline plots, export a separate [cell-boundary GeoJSON](#cell-boundary-geojson) in addition to the annotations.
 
+Once the exports are ready, [run the staged QXYCell workflow](03_running_workflow.md#core-staged-workflow) to import cells, assign regions, apply thresholds and review cell types.
+
 ## Standard route
 
 ### 1. Verify image
@@ -26,7 +32,7 @@ For batch analysis, the channel name for each marker must match exactly across a
 
 ### 2. Create annotations
 
-### Multiple samples in one image
+#### Multiple samples in one image
 
 All specimens in the same image share the QuPath `Image` value. QXYCell assigns each cell the `Sample` label of the polygon containing its centroid.
 
@@ -44,7 +50,7 @@ For specimen metadata, use one row per specimen and join on `Sample` using the f
 
 <a name="annotation-behavior"></a>
 
-### Tissue regions and exclusions
+#### Tissue regions and exclusions
 
 Give tissue regions labels such as `Tumour` or `Stroma`. A cell inside both `Sample_A` and `Tumour` keeps its sample ID and receives `True` in `adata.obs["annotation__Tumour"]`. Regions with different labels can overlap. Multiple polygons with the same region label produce one boolean membership flag per cell.
 
