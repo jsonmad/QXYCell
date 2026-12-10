@@ -27,12 +27,12 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ## Example output
 
-![Spatial maps of selected T-cell phenotypes in two samples labelled A and B](docs/assets/example-spatial-celltypes.png)
+![Spatial maps of selected T-cell phenotypes in three samples labelled F, G and H](docs/assets/example-spatial-celltypes.png)
 
-Selected T-cell phenotypes are shown over the all-cell background in two
-whole samples from the same slide. The maps use the same physical scale and
-preserve spatial aspect ratios. Sample labels have been replaced with aliases.
-See more [example plots and explanations](docs/06_plotting.md).
+Selected T-cell phenotypes are shown over the all-cell background in three
+whole samples, matching the cellular-neighbourhood example. The maps use the
+same physical scale and preserve spatial aspect ratios. Sample labels have
+been replaced with aliases. See more [example plots and explanations](docs/06_plotting.md).
 
 ## Documentation
 
