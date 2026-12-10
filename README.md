@@ -27,12 +27,51 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ## Example output
 
+These examples use whole samples from a multiplex imaging analysis. Sample
+and image labels use aliases. The spatial maps show Samples F, G and H at the
+same physical scale, preserving their aspect ratios.
+
+### Spatial cell types
+
 ![Spatial maps of selected T-cell phenotypes in three samples labelled F, G and H](docs/assets/example-spatial-celltypes.png)
 
-Selected T-cell phenotypes are shown over the all-cell background in three
-whole samples, matching the cellular-neighbourhood example. The maps use the
-same physical scale and preserve spatial aspect ratios. Sample labels have
-been replaced with aliases. See more [example plots and explanations](docs/06_plotting.md).
+Selected T-cell phenotypes are shown over a grey background of all cells.
+[Generate spatial plots](docs/06_plotting.md#spatial-plots).
+
+### T-cell composition
+
+![Stacked bars showing the T-cell phenotype composition of Samples A to E](docs/assets/example-celltype-stacked-bar.png)
+
+Each bar shows the proportions of selected T-cell phenotypes in a sample.
+[Generate stacked bar plots](docs/06_plotting.md#stacked-bar-plots).
+
+### Marker positivity
+
+![Heatmap of marker-positive fractions by cell type across Samples A to E](docs/assets/example-marker-positivity.png)
+
+The heatmap shows the fraction of cells positive for each marker, grouped by
+cell type. [Generate marker heatmaps](docs/06_plotting.md#marker-heatmaps).
+
+### Marker intensity
+
+![Heatmap of Z-scored mean marker intensities by cell type across Samples A to E](docs/assets/example-marker-intensity.png)
+
+Mean marker intensities are Z-scored across cell types for each marker.
+[Generate marker heatmaps](docs/06_plotting.md#marker-heatmaps).
+
+### Cellular neighbourhood maps
+
+![Spatial maps of five cellular-neighbourhood clusters in Samples F, G and H](docs/assets/example-cn-spatial.png)
+
+These maps show five neighbourhood clusters across the same three samples.
+[Generate and plot cellular neighbourhoods](docs/07_cellular_neighbourhoods.md).
+
+### Cellular neighbourhood proportions
+
+![Heatmap of neighbourhood fractions for Samples F, G and H](docs/assets/example-cn-heatmap.png)
+
+Each column shows the fraction of cells in each neighbourhood for a sample.
+[Generate neighbourhood heatmaps](docs/06_plotting.md#cellular-neighbourhood-heatmaps).
 
 ## Documentation
 
