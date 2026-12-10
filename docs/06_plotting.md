@@ -9,6 +9,16 @@
 
 Figures are written under the active run’s `plots/` folder.
 
+The cell-type examples below use five whole samples from a real multiplex
+imaging analysis. Samples A and B share one slide; C and D share another. The
+neighbourhood examples use three additional whole samples labelled F, G and H.
+The study annotated one sample per slide and assigned other cells on that
+slide to the paired sample. Cells flagged for exclusion were removed. Sample
+and image labels have been replaced with aliases, which are consistent across
+the figures. The spatial maps retain real tissue geometry; replacing labels
+does not guarantee that samples cannot be re-identified. The plots illustrate
+QXYCell output; they do not independently validate the cell-type assignments.
+
 ## Spatial plots
 
 ```python
@@ -16,6 +26,15 @@ qxy.plot_spatial(adata)
 ```
 
 The default groups cells by `Sample` when available and otherwise by `Image`. Set `sample_col="Image"` for one panel per image or `category_col="cn"` to colour by neighbourhood. Unknown and negative cells appear in the grey background.
+
+![Cell-centroid maps for Sample A and Sample B with selected T-cell phenotypes coloured over a grey all-cell background](assets/example-spatial-celltypes.png)
+
+These maps show selected T-cell phenotypes across the whole of Samples A and
+B from the same slide. Grey dots show all retained cells; the scale bars are
+1 mm. Both panels use the same spatial extent and equal X:Y scaling, so the
+samples retain their aspect ratios and relative sizes. The example uses
+`celltypes` to select coloured categories and `combined=True` to place both
+samples in one figure.
 
 ## Cell boundaries
 
@@ -68,6 +87,13 @@ qxy.plot_stacked_bar(adata)
 
 Set `group_col="group"` to compare experimental groups or `category_col="cn"` to plot neighbourhoods.
 
+![Stacked bars showing the T-cell phenotype composition of five samples labelled A to E](assets/example-celltype-stacked-bar.png)
+
+In this example, `celltypes` selects the T-cell phenotypes and
+`denominator="plotted_cells"` makes each bar sum to 100% of those selected
+cells. The general `Cell` and `Unknown` categories are not included in the
+bars. The five bars use all retained cells in each whole sample.
+
 Publication-width controls use `width="single"` for 90 mm or
 `width="double"` for 180 mm. Set `bar_width_mm` to control individual bar
 width.
@@ -93,6 +119,15 @@ including Mean or Median, and display the canonical compartment-aware marker
 name. Each heatmap saves the plotted matrix as CSV alongside the figure. The
 legacy `plot_marker_heatmap(values=...)` entry point remains for older code.
 
+![Heatmap of marker-positive fractions for the cell types in five samples labelled A to E](assets/example-marker-positivity.png)
+
+![Heatmap of Z-scored mean marker intensities for the cell types in five samples labelled A to E](assets/example-marker-intensity.png)
+
+The first example shows the fraction positive from 0 to 1. The second shows
+Z-scored mean nuclear median intensities, calculated across the cell-type
+rows for each marker. Both use the retained cells from all five samples, and
+their row strips share the cell-type colours used above.
+
 ## Cellular-neighbourhood heatmaps
 
 ```python
@@ -100,6 +135,15 @@ qxy.plot_cn_heatmap(adata)
 ```
 
 Each column shows the fraction of cells in each neighbourhood for one sample (or image if sample labels are unavailable). Columns sum to one. Set `sample_col="Image"` to group by image, `normalize="cn"` for the sample distribution within each neighbourhood, or `condition_col="group"` to add a condition strip.
+
+![Heatmap of neighbourhood fractions for three samples labelled F, G and H](assets/example-cn-heatmap.png)
+
+This example uses three whole samples. It clusters 12-neighbour cell-type
+profiles, built separately for each sample, into five neighbourhoods (N0–N4),
+including `Cell` and `Unknown` in the profiles. Each column shows the
+neighbourhood fractions within that sample, and the row colours match the
+spatial maps. See the matching
+[spatial neighbourhood maps](07_cellular_neighbourhoods.md#review-and-plot-neighbourhoods).
 
 ## Figure options
 
