@@ -29,9 +29,9 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ### AnnData object
 
-QXYCell uses the exported data in the QuPath project folder to create an AnnData object (`h5ad/qxycell.h5ad`) in the run folder.
+QXYCell uses the exported image data in a QuPath project folder to create an AnnData spatial object (`h5ad/qxycell.h5ad`) in the run folder.
 Each row of `adata.X` is a cell, and each column is a QuPath feature measurement.
-QXYCell uses the measurement and cutoff specified for each marker in the classifier JSON files or threshold table.
+QXYCell uses the QuPath measurements and cutoffs specified for each marker in the classifier JSON files to create a threshold table for gating marker positivity.
 
 ```python
 import qxycell as qxy
