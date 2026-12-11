@@ -54,21 +54,21 @@ Selected T-cell phenotypes are shown over a grey background of all cells.
 
 ### T-cell composition
 
-![Stacked bars showing the T-cell phenotype composition of Samples A to E](docs/assets/example-celltype-stacked-bar.png)
+<img src="docs/assets/example-celltype-stacked-bar.png" alt="Stacked bars showing the T-cell phenotype composition of Samples A to E" width="70%">
 
 Each bar shows the proportions of selected T-cell phenotypes in a sample.
 [Generate stacked bar plots](docs/06_plotting.md#stacked-bar-plots).
 
 ### Marker positivity
 
-![Heatmap of marker-positive fractions by cell type across Samples A to E](docs/assets/example-marker-positivity.png)
+<img src="docs/assets/example-marker-positivity.png" alt="Heatmap of marker-positive fractions by cell type across Samples A to E" width="70%">
 
 The heatmap shows the fraction of cells positive for each marker, grouped by
 cell type. [Generate marker heatmaps](docs/06_plotting.md#marker-heatmaps).
 
 ### Marker intensity
 
-![Heatmap of Z-scored mean marker intensities by cell type across Samples A to E](docs/assets/example-marker-intensity.png)
+<img src="docs/assets/example-marker-intensity.png" alt="Heatmap of Z-scored mean marker intensities by cell type across Samples A to E" width="70%">
 
 Mean marker intensities are Z-scored across cell types for each marker.
 [Generate marker heatmaps](docs/06_plotting.md#marker-heatmaps).
@@ -82,7 +82,7 @@ These maps show five neighbourhood clusters across the same three samples.
 
 ### Cellular neighbourhood proportions
 
-![Heatmap of neighbourhood fractions for Samples F, G and H](docs/assets/example-cn-heatmap.png)
+<img src="docs/assets/example-cn-heatmap.png" alt="Heatmap of neighbourhood fractions for Samples F, G and H" width="70%">
 
 Each column shows the fraction of cells in each neighbourhood for a sample.
 [Generate neighbourhood heatmaps](docs/06_plotting.md#cellular-neighbourhood-heatmaps).
