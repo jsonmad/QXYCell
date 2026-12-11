@@ -42,8 +42,7 @@ print(adata)  # Shows the dataset dimensions and available fields
 
 [Explore the AnnData structure and outputs](docs/08_anndata_and_outputs.md#anndata-layout).
 
-The plots below use whole samples from a multiplex imaging analysis. Sample
-and image labels use aliases. The spatial maps show Samples F, G and H at the
+The plots below use whole samples from a multiplex imaging analysis. The spatial maps show Samples F, G and H at the
 same physical scale, preserving their aspect ratios.
 
 ### Spatial cell types
