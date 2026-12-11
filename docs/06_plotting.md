@@ -124,9 +124,9 @@ including Mean or Median, and display the canonical compartment-aware marker
 name. Each heatmap saves the plotted matrix as CSV alongside the figure. The
 legacy `plot_marker_heatmap(values=...)` entry point remains for older code.
 
-<img src="assets/example-marker-positivity.png" alt="Heatmap of marker-positive fractions for the cell types in five samples labelled A to E" width="70%">
+<img src="assets/example-marker-positivity.png" alt="Heatmap of marker-positive fractions for the cell types in five samples labelled A to E" width="49%">
 
-<img src="assets/example-marker-intensity.png" alt="Heatmap of Z-scored mean marker intensities for the cell types in five samples labelled A to E" width="70%">
+<img src="assets/example-marker-intensity.png" alt="Heatmap of Z-scored mean marker intensities for the cell types in five samples labelled A to E" width="49%">
 
 The first example shows the fraction positive from 0 to 1. The second shows
 Z-scored mean nuclear median intensities, calculated across the cell-type
@@ -141,7 +141,7 @@ qxy.plot_cn_heatmap(adata)
 
 Each column shows the fraction of cells in each neighbourhood for one sample (or image if sample labels are unavailable). Columns sum to one. Set `sample_col="Image"` to group by image, `normalize="cn"` for the sample distribution within each neighbourhood, or `condition_col="group"` to add a condition strip.
 
-<img src="assets/example-cn-heatmap.png" alt="Heatmap of neighbourhood fractions for three samples labelled F, G and H" width="70%">
+<img src="assets/example-cn-heatmap.png" alt="Heatmap of neighbourhood fractions for three samples labelled F, G and H" width="49%">
 
 This example uses three whole samples. It clusters 12-neighbour cell-type
 profiles, built separately for each sample, into five neighbourhoods (N0–N4),
