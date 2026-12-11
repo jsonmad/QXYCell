@@ -7,7 +7,7 @@
   </picture>
 </p>
 
-QXYCell builds a spatial single-cell dataset in AnnData (`.h5ad`) from a multiplex immunofluorescence project in QuPath. Use it to identify marker-positive cells, assign cell types from reviewed rules, and analyse their spatial neighbourhoods.
+QXYCell builds a spatial single-cell dataset in AnnData (`.h5ad`) from data prepared in QuPath from multiplex immunofluorescence images. Use it to identify marker-positive cells, assign cell types from reviewed rules, and analyse their spatial neighbourhoods.
 
 <a name="prepare-data-in-qupath"></a>
 
@@ -29,10 +29,9 @@ Use your usual Python editor, notebook or terminal with the `qxycell` environmen
 
 ### AnnData object
 
-QXYCell saves the analysis as `h5ad/qxycell.h5ad` in the run folder. Each row
-represents one cell and each column in `adata.X` holds a marker measurement.
-The object also stores cell coordinates and, after the corresponding stages,
-cell types and cellular neighbourhood assignments.
+QXYCell uses the exported data in the QuPath project folder to create an AnnData object (`h5ad/qxycell.h5ad`) in the run folder.
+Each row of `adata.X` is a cell, and each column is a QuPath feature measurement.
+QXYCell uses the measurement and cutoff specified for each marker in the classifier JSON files or threshold table.
 
 ```python
 import qxycell as qxy
