@@ -7,7 +7,7 @@
   </picture>
 </p>
 
-QXYCell builds a spatial single-cell dataset in AnnData (`.h5ad`) from data prepared in QuPath from multiplex immunofluorescence images. Use it to identify marker-positive cells, assign cell types from reviewed rules, and analyse their spatial neighbourhoods.
+QXYCell builds a spatial single-cell dataset in AnnData (`.h5ad`) using data prepared in QuPath from multiplex immunofluorescence images. Use it to identify marker-positive cells, assign cell types from reviewed rules, and analyse their spatial relationships.
 
 <a name="prepare-data-in-qupath"></a>
 
