@@ -45,47 +45,59 @@ print(adata)  # Shows the dataset dimensions and available fields
 The plots below use whole samples from a multiplex imaging analysis. The spatial maps show Samples F, G and H at the
 same physical scale, preserving their aspect ratios.
 
-### Spatial cell types
+<br>
 
-![Spatial maps of selected T-cell phenotypes in three samples labelled F, G and H](docs/assets/example-spatial-celltypes.png)
+### Spatial cell types
 
 Selected T-cell phenotypes are shown over a grey background of all cells.
 [Generate spatial plots](docs/06_plotting.md#spatial-plots).
 
-### T-cell composition
+![Spatial maps of selected T-cell phenotypes in three samples labelled F, G and H](docs/assets/example-spatial-celltypes.png)
 
-<img src="docs/assets/example-celltype-stacked-bar.png" alt="Stacked bars showing the T-cell phenotype composition of Samples A to E" width="70%">
+<br>
+
+### T-cell composition
 
 Each bar shows the proportions of selected T-cell phenotypes in a sample.
 [Generate stacked bar plots](docs/06_plotting.md#stacked-bar-plots).
 
-### Marker positivity
+<img src="docs/assets/example-celltype-stacked-bar.png" alt="Stacked bars showing the T-cell phenotype composition of Samples A to E" width="70%">
 
-<img src="docs/assets/example-marker-positivity.png" alt="Heatmap of marker-positive fractions by cell type across Samples A to E" width="49%">
+<br>
+
+### Marker positivity
 
 The heatmap shows the fraction of cells positive for each marker, grouped by
 cell type. [Generate marker heatmaps](docs/06_plotting.md#marker-heatmaps).
 
-### Marker intensity
+<img src="docs/assets/example-marker-positivity.png" alt="Heatmap of marker-positive fractions by cell type across Samples A to E" width="49%">
 
-<img src="docs/assets/example-marker-intensity.png" alt="Heatmap of Z-scored mean marker intensities by cell type across Samples A to E" width="49%">
+<br>
+
+### Marker intensity
 
 Mean marker intensities are Z-scored across cell types for each marker.
 [Generate marker heatmaps](docs/06_plotting.md#marker-heatmaps).
 
-### Cellular neighbourhood maps
+<img src="docs/assets/example-marker-intensity.png" alt="Heatmap of Z-scored mean marker intensities by cell type across Samples A to E" width="49%">
 
-![Spatial maps of five cellular-neighbourhood clusters in Samples F, G and H](docs/assets/example-cn-spatial.png)
+<br>
+
+### Cellular neighbourhood maps
 
 These maps show five neighbourhood clusters across the same three samples.
 [Generate and plot cellular neighbourhoods](docs/07_cellular_neighbourhoods.md).
 
-### Cellular neighbourhood proportions
+![Spatial maps of five cellular-neighbourhood clusters in Samples F, G and H](docs/assets/example-cn-spatial.png)
 
-<img src="docs/assets/example-cn-heatmap.png" alt="Heatmap of neighbourhood fractions for Samples F, G and H" width="49%">
+<br>
+
+### Cellular neighbourhood proportions
 
 Each column shows the fraction of cells in each neighbourhood for a sample.
 [Generate neighbourhood heatmaps](docs/06_plotting.md#cellular-neighbourhood-heatmaps).
+
+<img src="docs/assets/example-cn-heatmap.png" alt="Heatmap of neighbourhood fractions for Samples F, G and H" width="49%">
 
 ## Documentation
 
