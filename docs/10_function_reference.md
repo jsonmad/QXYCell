@@ -56,6 +56,7 @@ The calls below use `import qxycell as qxy`. For all keyword arguments and defau
 | `qxy.plot_cell_boundaries(adata)` | PNG of cell polygons, grouped by `Image`. Uses `cell_polygon_wkt`. `label_celltypes=` selects labels, `auto_figsize=True` scales the panel to the data extent. |
 | `qxy.plot_annotation_polygons(adata)` | PNG of annotation boundaries reloaded from GeoJSON. Defaults include `fill=False` and a cell-density background. Pass `project_dir=` if the source has moved. |
 | `qxy.plot_stacked_bar(adata)` | PDF and frequency tables. Defaults to `sample_col="Image"` and `denominator="all_cells"`. Use `denominator="plotted_cells"` to normalise over displayed categories, or `group_col=` for group means. |
+| `qxy.plot_marker_distributions(adata)` | [Marker distribution overlays](06_plotting.md#marker-distributions) with thresholds and a CSV of positive counts and percentages. Set `sample_col="Sample"` or `"Image"`, choose `markers=` and `samples=`, and pass `project_dir=` to compare current QuPath gates. Use `threshold_file=` for image-specific gates. |
 | `qxy.plot_marker_positivity_heatmap(adata)` | Fraction positive per category and marker, from 0 to 1. |
 | `qxy.plot_marker_intensity_heatmap(adata)` | Category mean intensity, Z-scored across categories for each marker. `qxy.plot_marker_heatmap` is the older interface with a `values=` selector. |
 | `qxy.plot_cn_heatmap(adata)` | Neighbourhood abundance. `normalize="sample"` gives fractions per sample, `"cn"` gives sample distribution within each neighbourhood, and `"both"` produces both matrices. |

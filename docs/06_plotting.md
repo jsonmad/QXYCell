@@ -4,6 +4,7 @@
 |---|---|
 | Where are the cells, and do the regions align? | [Centroid map](#spatial-plots), [cell boundaries](#cell-boundaries) or [annotation overlay](#annotation-polygons) |
 | How frequent is each cell type? | [Stacked bar by image, sample or group](#stacked-bar-plots) |
+| Do marker intensities and thresholds vary across samples or images? | [Marker distributions](#marker-distributions) |
 | Which markers distinguish my cell types? | [Marker heatmaps](#marker-heatmaps) for the fraction positive or the relative mean intensity |
 | How do neighbourhood proportions vary across samples? | [Neighbourhood heatmap](#cellular-neighbourhood-heatmaps) |
 
@@ -103,6 +104,79 @@ Publication-width controls use `width="single"` for 90 mm or
 `width="double"` for 180 mm. Set `bar_width_mm` to control individual bar
 width.
 
+## Marker distributions
+
+Use `qxy.plot_marker_distributions` to check where a cutoff falls relative to
+each sample or image. Use the AnnData object **after your QC and region
+exclusions, before selecting marker-positive or typed cells** to see both sides
+of the cutoff. The function plots the cells you pass in. It does not apply
+additional filters, downsample cells or change your thresholds or cell types.
+
+```python
+import qxycell as qxy
+
+# One curve per sample, with the saved thresholds.
+by_sample = qxy.plot_marker_distributions(adata, sample_col="Sample")
+
+# One curve per image, restricted to three markers.
+by_image = qxy.plot_marker_distributions(
+    adata, sample_col="Image", markers=["CD3", "CD8", "CD45"]
+)
+```
+
+Omit `sample_col` to use `Sample` when it has labels and `Image` otherwise.
+Blank group labels are skipped. Set `samples=["A", "B"]` to select labels
+from the chosen column. Cells with the same label are pooled across images.
+By default the plot shows thresholded markers, or all variables if none have
+thresholds. Use canonical marker names, exact variable names or the original
+QuPath measurement column to select specific measurements.
+
+![Synthetic CD3, CD8 and CD45 distributions for three samples with dashed marker thresholds](assets/example-marker-distributions.png)
+
+This example uses synthetic measurements. Each curve shows the percentage
+of that group's cells in each intensity bin. The x-axis labels show raw
+intensities. The default `bins=224` and `cofactor=50` space the bins evenly
+in `asinh(intensity / 50)`. Smoothing by one bin affects only the curves.
+The vertical scale varies by marker.
+
+### Compare current QuPath gates with saved gates
+
+```python
+review = qxy.plot_marker_distributions(
+    adata,
+    sample_col="Image",
+    markers=["CD3", "CD8", "CD45"],
+    project_dir=project_dir,
+    filename_prefix="check_qupath_gates",
+    save_pdf=True,
+    show=False,
+)
+print(review["png"], review["pdf"], review["table"])
+```
+
+- With no project folder, dashed lines show numeric cutoffs saved in
+  `adata.var["threshold"]`. Ungated measurements have no line.
+- With `project_dir`, dashed lines show the current simple QuPath JSON
+  thresholds. Gold lines show saved cutoffs where they differ. QXYCell
+  looks for the named classifier first and checks the exact measurement
+  when available. A unique match by measurement can also be used. With
+  marker names alone, check that the classifier uses the same compartment,
+  statistic and intensity units as your data.
+- Pass `threshold_file=reviewed_file` to use a [reviewed CSV or TSV](03_running_workflow.md#threshold-tables-and-refinement)
+  in place of the saved cutoffs. Do this when the saved value is `per_image`.
+  Each cell uses its original image's gate, even when grouped by sample.
+  Without the table, an explicit QuPath comparison warns and shows the
+  QuPath gate alone for those markers.
+
+The default output folder is `plots/marker_distributions/`. The PNG and CSV
+filenames include the grouping column. Use `filename_prefix` to keep several
+plots for the same grouping. The CSV lists each marker and group, the valid
+cell count, threshold source, cutoff, positive count and percentage. Positive
+means raw intensity at or above the cutoff. Non-finite values and measurements
+flagged in `qxy_missing` are excluded for that marker. Multiple cutoffs within
+one group are separated by `|`. In comparisons, `reference_*` columns report
+the saved or reviewed gates.
+
 ## Marker heatmaps
 
 Marker positivity and intensity are separate functions:
@@ -152,6 +226,6 @@ spatial maps. See the matching
 
 ## Figure options
 
-Spatial, cell-boundary and annotation plots default to PNG. Stacked bars and heatmaps default to PDF. Heatmaps also accept `save_png`, `save_svg` and `save_tiff`.
+Spatial, cell-boundary, annotation and marker distribution plots default to PNG. Stacked bars and heatmaps default to PDF. Heatmaps also accept `save_png`, `save_svg` and `save_tiff`.
 
 Set `cmap` on heatmaps, for example `"batlow"` for fractions or `"roma"` for Z-scored intensity. Spatial plots, stacked bars and marker heatmap row strips share category colours stored in `adata.uns["qxycell"]["palettes"]`. See the [plotting reference](10_function_reference.md#plotting-commands) for more options.

@@ -2071,6 +2071,476 @@ def _resolve_thresholded_marker_mappings(adata) -> list[tuple[str, int, str]]:
     return mappings
 
 
+def _distribution_markers(adata, markers):
+    """Resolve one exact intensity column per panel, preferring canonical gate names."""
+    import pandas as pd
+
+    canonical = {name: i for name, i, _ in _resolve_thresholded_marker_mappings(adata)}
+    labels = {i: name for name, i in canonical.items()}
+    if markers is None and canonical:
+        return canonical
+    names = list(adata.var_names)
+    sources = adata.var.get("source_measurement_column", adata.var_names)
+    if markers is None:
+        gates = adata.var.get("threshold", [])
+        markers = [name for name, gate in zip(names, gates) if pd.notna(gate) and str(gate).strip()]
+        markers = markers or names
+    if isinstance(markers, str):
+        markers = [markers]
+    selected = {}
+    for marker in markers:
+        matches = (
+            [canonical[marker]]
+            if marker in canonical
+            else [
+                i
+                for i, (name, source) in enumerate(zip(names, sources))
+                if marker == name or (pd.notna(source) and marker == source)
+            ]
+        )
+        if len(matches) != 1 or matches[0] in selected.values():
+            raise ValueError(f"Missing, ambiguous or duplicate marker: {marker}")
+        i = matches[0]
+        label = labels.get(i, names[i])
+        if label in selected:
+            raise ValueError(f"Duplicate marker label: {label}")
+        selected[label] = i
+    if not selected:
+        raise ValueError("Select at least one marker.")
+    return selected
+
+
+def _distribution_gates(adata, selected, project_dir, threshold_file):
+    """Match optional QuPath cutoffs and stored or reviewed gates without rethresholding."""
+    import math
+    import warnings
+
+    import pandas as pd
+
+    from qxycell.classifiers import (
+        classifier_threshold_conflicts,
+        discover_classifier_files,
+        parse_classifiers,
+        parse_threshold_file,
+        unresolved_threshold_conflicts,
+    )
+
+    classifiers = []
+    if project_dir is not None:
+        root = _resolve_project_dir(adata, project_dir)
+        folder = root / "classifiers" / "object_classifiers"
+        paths = discover_classifier_files(folder if folder.is_dir() else root)
+        classifiers = [c for c in parse_classifiers(paths) if c.is_simple]
+    table = []
+    if threshold_file is not None:
+        path = Path(threshold_file).expanduser()
+        table = parse_threshold_file(path)
+        if (
+            not table
+            or any(not row.is_simple for row in table)
+            or classifier_threshold_conflicts(table)
+            or unresolved_threshold_conflicts(path)
+        ):
+            raise ValueError(f"Invalid or conflicting thresholds in {path}")
+
+    result = {}
+    for marker, i in selected.items():
+        row = adata.var.iloc[i]
+        source = row.get("source_measurement_column")
+        has_source = pd.notna(source) and bool(str(source).strip())
+        qupath = None
+        if project_dir is not None:
+            # Only the named simple classifier is requested. Never pick a variant by order.
+            name = row.get("classifier_name")
+            if pd.isna(name) or not name:
+                name = marker
+            named = [c for c in classifiers if c.name == name]
+            if not named and has_source:
+                named = [c for c in classifiers if c.measurement_column == source]
+            if len(named) != 1 or (has_source and named[0].measurement_column != source):
+                raise ValueError(f"Expected one matching QuPath measurement for {marker!r}.")
+            qupath = named[0].threshold
+
+        gates = {}
+        if threshold_file is not None:
+            matches = [
+                c
+                for c in table
+                if (c.measurement_column == source if has_source else c.name == marker)
+            ]
+            if len({c.measurement_column for c in matches}) != 1:
+                raise ValueError(f"Expected one matching table measurement for {marker!r}.")
+            if (
+                not has_source
+                and qupath is not None
+                and named[0].measurement_column != matches[0].measurement_column
+            ):
+                raise ValueError(f"Table and QuPath measurements differ for {marker!r}.")
+            gates = {c.image: c.threshold for c in matches}
+        else:
+            value = row.get("threshold")
+            if pd.notna(value) and str(value).strip():
+                if value == "per_image":
+                    message = f"Pass threshold_file for the per-image gates of {marker!r}."
+                    if qupath is None:
+                        raise ValueError(message)
+                    warnings.warn(f"Showing QuPath alone. {message}", stacklevel=3)
+                else:
+                    gates[None] = float(value)
+        if any(not math.isfinite(v) for v in [qupath, *gates.values()] if v is not None):
+            raise ValueError(f"Non-finite threshold for {marker!r}.")
+        result[marker] = qupath, gates
+    return result
+
+
+def _distribution_column(adata, i):
+    """Read only one column, preserving real zeros and honouring tracked missing values."""
+    import numpy as np
+
+    def column(matrix):
+        values = matrix[:, i : i + 1]
+        return np.asarray(values.toarray() if hasattr(values, "toarray") else values).ravel()
+
+    values = column(adata.X).astype(float, copy=False)
+    if "qxy_missing" in adata.layers:
+        values = np.where(column(adata.layers["qxy_missing"]), np.nan, values)
+    return values
+
+
+def plot_marker_distributions(
+    adata,
+    *,
+    sample_col: str | None = None,
+    samples: Iterable[str] | None = None,
+    markers: Iterable[str] | None = None,
+    project_dir: str | Path | None = None,
+    threshold_file: str | Path | None = None,
+    bins: int = 224,
+    cofactor: float = 50,
+    title: str | None = None,
+    output_dir: str | Path | None = None,
+    filename_prefix: str | None = None,
+    dpi: int = 300,
+    save_png: bool = True,
+    save_pdf: bool = False,
+    show: bool = True,
+    verbose: bool = True,
+) -> dict[str, Path | None]:
+    """Overlay raw marker distributions, one curve per sample or image.
+
+    Defaults to usable Sample labels, then Image. Select groups with ``samples``
+    and markers with canonical names, exact variable names or source measurements.
+    By default use thresholded markers, or all variables if none are thresholded.
+
+    Dashed lines show stored thresholds unless ``project_dir`` is supplied. In that
+    case they show the current simple QuPath classifiers and differing stored gates
+    appear in gold. Pass ``threshold_file`` to use a reviewed CSV/TSV in place of
+    stored gates, including image-specific values keyed by original image name.
+
+    Curves are percentages in common asinh-spaced bins, smoothed by one bin.
+    The summary CSV counts raw values >= each gate, excluding non-finite and
+    tracked missing measurements. No QC, cell-type filter or downsampling is
+    applied. Returns paths under keys ``png``, ``pdf`` and ``table``.
+    """
+    from scipy.ndimage import gaussian_filter1d
+
+    plt, _, np, pd, _, _, _ = _require_plotting()
+    if not save_png and not save_pdf:
+        raise ValueError("At least one of save_png or save_pdf must be True.")
+    if not isinstance(bins, int) or bins < 2 or not np.isfinite(cofactor) or cofactor <= 0:
+        raise ValueError("Use at least two bins and a finite positive cofactor.")
+    sample_col = _resolve_sample_col(adata, sample_col)
+    labels = adata.obs[sample_col].astype("string").str.strip()
+    labels = labels.mask(_missing_group_label_mask(labels))
+    groups = labels.groupby(labels, observed=True).indices
+    if samples is not None:
+        if isinstance(samples, str):
+            samples = [samples]
+        groups = {s: groups[s] for s in samples if s in groups}
+    if not groups:
+        raise ValueError(f"No usable groups selected in {sample_col!r}.")
+    selected = _distribution_markers(adata, markers)
+    gates = _distribution_gates(adata, selected, project_dir, threshold_file)
+    rows = np.concatenate(list(groups.values()))
+    # Only show cutoffs for images represented in the selected groups. A sample can
+    # span images, so resolve per-cell cutoffs before pooling the positive counts.
+    images = None
+    for marker, (qupath, mapping) in gates.items():
+        if not any(key is not None for key in mapping):
+            continue
+        if images is None:
+            image_col = "Image_original" if "Image_original" in adata.obs else "Image"
+            images = adata.obs[image_col].astype("string")
+            included = images.iloc[rows].unique()
+        current = {key: mapping.get(key, mapping.get(None)) for key in included}
+        if None in current.values():
+            raise ValueError(f"Missing image threshold for {marker!r}.")
+        gates[marker] = qupath, current
+
+    # A shared range keeps the spacing comparable, including the brightest cells.
+    low, high = 0.0, 0.0
+    for marker, i in selected.items():
+        x = _distribution_column(adata, i)[rows]
+        x = x[np.isfinite(x)]
+        if not len(x):
+            raise ValueError(f"No finite measurements for {marker!r}.")
+        qupath, mapping = gates[marker]
+        bounds = [x.min(), x.max(), *mapping.values()]
+        if qupath is not None:
+            bounds.append(qupath)
+        low, high = min(low, *bounds), max(high, *bounds)
+    lower = -(2.0 ** np.ceil(np.log2(-low))) if low < 0 else 0.0
+    upper = 2.0 ** np.ceil(np.log2(high)) if high > 0 else 1.0
+    spaced = np.linspace(np.arcsinh(lower / cofactor), np.arcsinh(upper / cofactor), bins + 1)
+    edges = np.sinh(spaced) * cofactor
+    edges[0], edges[-1] = lower, upper
+    centres = np.sinh((spaced[1:] + spaced[:-1]) / 2) * cofactor
+
+    def stats(values, cut, prefix=""):
+        if cut is None:
+            return {prefix + k: None for k in ("threshold", "positive", "percent_positive")}
+        count = int(np.count_nonzero(values >= cut))
+        unique = np.unique(cut)
+        return {
+            prefix + "threshold": unique[0]
+            if len(unique) == 1
+            else "|".join(f"{v:g}" for v in unique),
+            prefix + "positive": count,
+            prefix + "percent_positive": count * 100 / len(values),
+        }
+
+    reference = "Table" if threshold_file is not None else "Stored"
+    curves, records = {}, []
+    for marker, i in selected.items():
+        x = _distribution_column(adata, i)
+        qupath, mapping = gates[marker]
+        per_image = None
+        if mapping and None not in mapping:
+            per_image = images.map(mapping).to_numpy(dtype=float, na_value=np.nan)
+        curves[marker] = {}
+        for group, idx in groups.items():
+            valid = idx[np.isfinite(x[idx])]
+            values = x[valid]
+            if not len(values):
+                raise ValueError(f"No finite measurements for {marker!r} in {group!r}.")
+            counts = np.histogram(values, bins=edges)[0]
+            curves[marker][group] = gaussian_filter1d(counts * (100 / len(values)), 1.0)
+            cut = mapping.get(None) if per_image is None else per_image[valid]
+            row = {"marker": marker, "group_by": sample_col, "group": group, "n_cells": len(values)}
+            row["threshold_source"] = (
+                "QuPath" if qupath is not None else reference if mapping else None
+            )
+            if qupath is not None:
+                row["reference_source"] = reference if mapping else None
+                row.update(stats(values, cut, "reference_"))
+                cut = qupath
+            row.update(stats(values, cut))
+            records.append(row)
+    summary = pd.DataFrame(records)
+    fig = _draw_marker_distributions(
+        curves,
+        summary,
+        gates,
+        centres,
+        lower,
+        upper,
+        cofactor,
+        sample_col,
+        len(rows),
+        title,
+        reference,
+    )
+    try:
+        folder = _resolve_plot_dir(adata, output_dir) / "marker_distributions"
+        folder.mkdir(parents=True, exist_ok=True)
+        stem = _safe_name(filename_prefix or f"marker_overlays_{sample_col}")
+        paths = {"png": None, "pdf": None, "table": folder / f"{stem}.csv"}
+        for fmt, save in (("png", save_png), ("pdf", save_pdf)):
+            if save:
+                paths[fmt] = folder / f"{stem}.{fmt}"
+                fig.savefig(paths[fmt], dpi=dpi, bbox_inches="tight")
+        summary.to_csv(paths["table"], index=False)
+        if show:
+            plt.show()
+        if verbose:
+            print(f"Saved marker distributions by {sample_col} in {folder}")
+        return paths
+    finally:
+        plt.close(fig)
+
+
+def _draw_marker_distributions(
+    curves, summary, gates, centres, lower, upper, cofactor, sample_col, n_cells, title, reference
+):
+    """Draw the curves and annotate each panel with its raw cutoffs."""
+    plt, mtick, np, _, Line2D, _, _ = _require_plotting()
+    ink, secondary, gold = "#132D39", "#455F6E", "#AD6100"
+    labels = list(next(iter(curves.values())))
+    palette = ["#3166A4", "#C55338", "#098170", "#9150A3"]
+    if len(labels) > len(palette):
+        palette = _glasbey_colors(len(labels))
+    colors = dict(zip(labels, palette))
+    handles = [
+        Line2D([], [], color=c, lw=2, label=_wrap_axis_label(g, 30)) for g, c in colors.items()
+    ]
+    primary = "QuPath" if "reference_threshold" in summary else reference
+    if summary.threshold.notna().any():
+        handles.append(Line2D([], [], color=ink, ls="--", label=f"{primary} threshold"))
+    differences = {}
+    for marker, (qupath, mapping) in gates.items():
+        if qupath is not None and set(mapping.values()) - {qupath}:
+            sub = summary[summary.marker == marker]
+            differences[marker] = int(sub.positive.sum() - sub.reference_positive.sum())
+    if differences:
+        handles.append(Line2D([], [], color=gold, label=f"{reference} where different"))
+
+    cols = min(3, len(curves))
+    rows = (len(curves) + cols - 1) // cols
+    width = max(6.6, cols * 4.9)
+    label_width = max(len(line) for h in handles for line in h.get_label().splitlines())
+    legend_cols = max(1, int((width - 0.5) / (0.65 + 0.072 * label_width)))
+    legend_lines = max(h.get_label().count("\n") + 1 for h in handles)
+    header = 0.54 + 0.24 * legend_lines * np.ceil(len(handles) / legend_cols)
+    height = rows * 2.64 + header
+    fig, axes = plt.subplots(rows, cols, figsize=(width, height), squeeze=False)
+    fig.subplots_adjust(
+        left=0.55 / width,
+        right=1 - 0.22 / width,
+        bottom=0.5 / height,
+        top=1 - (header + 0.45) / height,
+        wspace=0.19,
+        hspace=0.54,
+    )
+    fig.legend(
+        handles=handles,
+        ncols=legend_cols,
+        frameon=False,
+        fontsize=9,
+        loc="upper left",
+        bbox_to_anchor=(0.38 / width, 1 - 0.4 / height),
+        labelcolor="linecolor",
+    )
+    fig.text(
+        0.44 / width,
+        1 - 0.32 / height,
+        title or f"Marker expression by {sample_col.lower()}",
+        size=16 if cols > 1 else 13,
+        color=ink,
+        weight="bold",
+    )
+    fig.text(
+        1 - 0.22 / width,
+        1 - 0.32 / height,
+        f"{n_cells:,} cells",
+        ha="right",
+        size=10,
+        color=secondary,
+    )
+
+    # Drop tightly packed raw ticks near zero on wide intensity ranges.
+    locator = mtick.AsinhLocator(linear_width=cofactor, numticks=9, base=10, subs=(1, 2, 5))
+    ticks = locator.tick_values(lower, upper)
+    ticks = ticks[(ticks >= lower) & (ticks <= upper)]
+    if len(ticks) and upper > 1.75 * ticks[-1]:
+        ticks = np.append(ticks, upper)
+    span = np.arcsinh(upper / cofactor) - np.arcsinh(lower / cofactor)
+    ticks = ticks[(ticks == 0) | (np.abs(np.arcsinh(ticks / cofactor)) > 0.07 * span)]
+    use_summary = axes.size - len(curves) == 2 and 0 < len(differences) <= 6
+
+    for ax, (marker, distributions) in zip(axes.flat, curves.items()):
+        ax.set_xscale("asinh", linear_width=cofactor)
+        ax.set_xticks(ticks)
+        ax.set_xlim(lower, upper)
+        ax.xaxis.set_major_formatter(mtick.FuncFormatter(lambda x, _: f"{x:g}"))
+        ax.yaxis.set_major_locator(mtick.MaxNLocator(nbins=3))
+        ax.yaxis.set_major_formatter(mtick.FuncFormatter(lambda y, _: f"{y:g}%"))
+        ax.tick_params(axis="both", which="both", length=0, labelsize=8, colors=secondary)
+        ax.grid(axis="x", color="#E0E9ED", lw=0.7)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.spines["bottom"].set_color("#AFC1C9")
+        for group, frequency in distributions.items():
+            ax.plot(centres, frequency, lw=1.45, color=colors[group])
+        ax.set_ylim(bottom=0)
+        ax.set_title(
+            _wrap_axis_label(marker, 40), loc="left", size=12, weight="bold", color=ink, pad=18
+        )
+
+        qupath, mapping = gates[marker]
+        stored = set(mapping.values())
+        dashed = {qupath} if qupath is not None else stored
+        extra = stored - dashed
+        for v in sorted(extra):
+            ax.axvline(v, color=gold, lw=1.15)
+        for v in sorted(dashed):
+            ax.axvline(v, color=ink, ls="--", lw=1.35)
+        if dashed:
+            text = f"≥ {next(iter(dashed)):,g}" if len(dashed) == 1 else "per image"
+            ax.text(
+                1,
+                1.035,
+                f"{primary} {text}",
+                transform=ax.transAxes,
+                ha="right",
+                size=9,
+                color=ink,
+                weight="bold",
+            )
+        if extra:
+            text = f"≥ {next(iter(stored)):,g}" if len(stored) == 1 else "per image"
+            ax.text(
+                0,
+                1.035,
+                f"{reference} {text}",
+                transform=ax.transAxes,
+                size=9,
+                color=gold,
+                weight="bold",
+            )
+            if not use_summary:
+                ax.set_title(
+                    f"{differences[marker]:+,} positive with QuPath",
+                    loc="right",
+                    size=8.5,
+                    color=secondary,
+                    pad=18,
+                )
+    grid = axes[0, 0].get_gridspec()
+    for ax in list(axes.flat)[len(curves) :]:
+        ax.remove()
+    if use_summary:
+        panel = fig.add_subplot(grid[-1, 1:])
+        panel.set_axis_off()
+        panel.set_title(
+            "Where the thresholds differ", loc="left", size=12, weight="bold", color=ink, pad=18
+        )
+        panel.text(
+            0,
+            1.035,
+            f"Change in positive cell counts using QuPath compared with {reference.lower()} gates",
+            size=9,
+            color=secondary,
+        )
+        for k, (name, delta) in enumerate(differences.items()):
+            x, y = (k % 3) / 3, 0.76 - 0.44 * (k // 3)
+            panel.text(x, y, name, weight="bold", size=10, color=ink)
+            panel.text(
+                x,
+                y - 0.15,
+                f"{delta:+,} cells",
+                size=10,
+                color="#006D68" if delta >= 0 else "#A93C13",
+            )
+    fig.text(
+        0.51,
+        0.04 / height,
+        f"Raw intensity  ·  asinh(intensity / {cofactor:g}) spacing  ·  % of cells per bin",
+        size=9.5,
+        color=secondary,
+        ha="center",
+    )
+    return fig
+
+
 def plot_marker_heatmap(
     adata,
     *,
